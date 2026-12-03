@@ -1,0 +1,10 @@
+Class PPE_PFX_Quality : PPE_Prefix 
+{
+	override void Init(){ affixTag = "QUAL"; }
+}
+
+Class PPE_PFX_Broken : PPE_Prefix 
+{
+	override void Init(){ affixTag = "BROK"; }
+}
+

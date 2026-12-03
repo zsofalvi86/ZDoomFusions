@@ -1,0 +1,63 @@
+Class PPE_BulletDrop : PPE_DropCache
+{	
+	override void FillDrops()
+	{
+		AddDrop(1, "PPE_Bullet");
+	}
+}
+
+Class PPE_BulletBoxDrop : PPE_DropCache
+{	
+	override void FillDrops()
+	{
+		AddDrop(5, "PPE_Bullet");
+	}
+}
+
+Class PPE_ShellDrop : PPE_DropCache
+{	
+	override void FillDrops()
+	{
+		AddDrop(1, "PPE_Shell");
+	}
+}
+
+Class PPE_ShellBoxDrop : PPE_DropCache
+{	
+	override void FillDrops()
+	{
+		AddDrop(5, "PPE_Shell");
+	}
+}
+
+Class PPE_RocketDrop : PPE_DropCache
+{	
+	override void FillDrops()
+	{
+		AddDrop(1, "PPE_Rocket");
+	}
+}
+
+Class PPE_RocketBoxDrop : PPE_DropCache
+{	
+	override void FillDrops()
+	{
+		AddDrop(5, "PPE_Rocket");
+	}
+}
+
+Class PPE_CellDrop : PPE_DropCache
+{	
+	override void FillDrops()
+	{
+		AddDrop(1, "PPE_Cell");
+	}
+}
+
+Class PPE_CellBoxDrop : PPE_DropCache
+{	
+	override void FillDrops()
+	{
+		AddDrop(5, "PPE_Cell");
+	}
+}

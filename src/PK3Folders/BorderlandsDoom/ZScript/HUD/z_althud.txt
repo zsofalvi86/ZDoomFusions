@@ -1,0 +1,18 @@
+class PPE_AltHUD : AltHUD
+{
+	override void Draw(PlayerInfo CPlayer, int w, int h)
+	{
+		Super.Draw(CPlayer, w, h);
+
+		DrawXpBar();
+    }
+	
+	void DrawXpBar()
+	{
+		//DrawImage("CHAINBAC", (0, 190), DI_ITEM_OFFSETS);
+		//PPE_Character char = PPE_Character(CPlayer.mo.FindInventory("PPE_Character"));
+		//int xpCurrent = char.experience - char.fromCurrentLevel;
+		//int xpToNext = char.toNextLevel - char.fromCurrentLevel;
+		//DrawGem("CHAIN", "LIFEGEM2",xpCurrent, xpToNext, (2, 191), 15, 25, 16, (multiplayer? DI_TRANSLATABLE : 0) | DI_ITEM_LEFT_TOP); 
+	}
+}

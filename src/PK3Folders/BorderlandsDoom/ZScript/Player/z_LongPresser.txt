@@ -1,0 +1,37 @@
+Mixin Class PPE_LongPresser
+{
+	PPE_CustomBase usedThing;
+	PPE_WeaponBase usedWeapon;
+	void CheckLongPressPickup()
+	{
+		//Get the actor that we're looking at
+		FLineTraceData hit80;
+		LineTrace(angle, 80, pitch, TRF_ALLACTORS, player.viewheight, 0, 0, hit80);
+			
+		let possibleUsedThing = PPE_CustomBase(hit80.HitActor);
+		if (possibleUsedThing != usedThing)
+		{
+			//if (usedThing){usedThing.StopUse(self);}
+			usedThing = possibleUsedThing;
+		}
+		let possibleUsedWeapon = PPE_WeaponBase(hit80.HitActor);
+		if (possibleUsedWeapon != usedWeapon)
+		{
+			if (usedWeapon){usedWeapon.StopUse(self);}
+			usedWeapon = possibleUsedWeapon;
+		}
+		
+		if (GetPlayerInput(INPUT_BUTTONS) & BT_USE)
+		{
+			//A_Print("e: "..usedThing..usedWeapon);
+			if (usedThing){usedThing.ReactToUse(self);}
+			if (usedWeapon){usedWeapon.StartUse(self);}
+		}
+		else if (GetPlayerInput(MODINPUT_OLDBUTTONS) & BT_USE)
+		{
+			//A_Print("f: "..usedThing..usedWeapon);
+			//if (usedThing){usedThing.StopUse(self);}
+			if (usedWeapon){usedWeapon.StopUse(self);}
+		}
+	}
+}

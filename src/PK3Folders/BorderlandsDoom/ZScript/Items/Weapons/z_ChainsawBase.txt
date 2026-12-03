@@ -1,0 +1,17 @@
+Class PPE_ChainsawBase : PPE_BulletWeaponBase abstract
+{
+	override void InitWeapon()
+	{
+	}
+	
+	Action void A_FireChainsawRpg()
+	{
+		let damage = invoker.Dmg();
+		A_FireBullets(0,0,1,damage,"PPE_ChainsawPuff",FBF_NORANDOM,96);
+	}
+	
+	Default
+	{
+		PPE_WeaponBase.ShortTag "CG";
+	}
+}

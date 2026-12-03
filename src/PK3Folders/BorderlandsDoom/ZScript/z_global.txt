@@ -1,0 +1,17 @@
+class PPE_Global : Thinker
+{
+    int worldLevel;
+
+    static PPE_Global Get()
+    {
+        ThinkerIterator it = ThinkerIterator.Create("PPE_Global", STAT_STATIC);
+        let p = PPE_Global(it.Next());
+        if (!p)
+        {
+            p = new("PPE_Global");
+            p.ChangeStatNum(STAT_STATIC);
+        }
+
+        return p;
+    }
+}

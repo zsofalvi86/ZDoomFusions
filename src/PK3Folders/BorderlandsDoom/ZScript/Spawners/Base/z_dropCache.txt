@@ -1,0 +1,23 @@
+Class PPE_DropCache : PPE_SpawnerLvl abstract
+{
+	mixin PPE_Drops;
+	bool hasItems;
+	
+	Override void PostBeginPlay()
+	{
+		FillDrops();
+		do
+		{
+			class<Inventory> nextSpawn; int nextRarity;
+			[nextSpawn, nextRarity] = GetNextSpawn(); 
+			if (nextSpawn)
+			{
+				A_SpawnDrop(nextSpawn);
+				let nwspawn = PPE_WeaponBase(lastspawn); if(nwspawn) nwspawn.rarity = nextRarity;
+				LevelLastSpawn(curLevel);
+			}
+			hasItems = nextSpawn;
+		} while (hasItems);
+		GoAwayAndDie();
+	}
+}

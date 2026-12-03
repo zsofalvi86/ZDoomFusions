@@ -1,0 +1,31 @@
+Class PPE_SuperShotgunBase : PPE_ShellWeaponBase abstract
+{
+	override void InitWeapon()
+	{
+		if (rarity > 4)
+		{
+			DetermineElement(75,25,25,25,25);
+			AddPrefix('PPE_PFX_Quality',50); AddPrefix('PPE_PFX_Broken',50);
+			AddSuffix('PPE_SFX_Leech',50); AddSuffix('PPE_SFX_Crit',50);
+			prefix = GetPrefix(); suffix = GetSuffix();
+		}
+		else if (rarity == 2 || rarity == 3)
+		{
+			DetermineElement(150,25,25,25,25);
+			AddPrefix('PPE_PFX_Quality',50); AddPrefix('PPE_PFX_Broken',50);
+			AddSuffix('PPE_SFX_Leech',50); AddSuffix('PPE_SFX_Crit',50);
+			prefix = GetPrefix(); suffix = GetSuffix();
+		}
+		else
+		{
+			AddPrefix('PPE_PFX_Quality',50); AddPrefix('PPE_PFX_Broken',50);
+			AddSuffix('PPE_SFX_Leech',50); AddSuffix('PPE_SFX_Crit',50);
+			prefix = GetPrefix(); suffix = GetSuffix();
+		}
+	}
+	
+	Default
+	{
+		PPE_WeaponBase.ShortTag "SSG";
+	}
+}

@@ -1,0 +1,18 @@
+class PPE_Chance
+{
+	static int WeightedChance(Array<int> weights)
+	{
+		if (!weights || weights.Size() == 0) return 0;
+		
+		let totalWeight = 0;
+		for (let i = 0; i<weights.Size(); i++) {totalWeight += weights[i];}
+		let rnd = random(0,totalWeight);
+		let curWeight = 0;
+		for (let i = 0; i<weights.Size(); i++) 
+		{
+			curWeight += weights[i];
+			if (rnd <= curWeight) {return i;}
+		}
+		return 0;
+	}
+}

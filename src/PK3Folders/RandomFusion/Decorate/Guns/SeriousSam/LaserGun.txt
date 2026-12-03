@@ -111,7 +111,6 @@ Actor PPE_SSLaserGunBullet
 	Radius 11
 	Height 8
 	Speed 20
-	Damage 20
 	Projectile
 	Damage (24) // 20
 	Speed 35

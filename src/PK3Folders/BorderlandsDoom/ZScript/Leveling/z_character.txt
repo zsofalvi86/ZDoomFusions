@@ -1,0 +1,61 @@
+Class PPE_Character : Inventory
+{
+	int experience; int curLevel; int fromPreviousLevel; int toNextLevel;
+	
+	double healthscale; double damagescale; double critscale;
+	
+	Override void PostBeginPlay()
+	{
+		curLevel = 1;
+		fromPreviousLevel = 0;
+		toNextLevel = LevelFormula(curLevel);
+		healthscale = 1.0;
+		damagescale = 1.0;
+		critscale = 1.5;
+		Super.PostBeginPlay();
+	}
+	
+	void AddExperience(int amount)
+	{
+		experience += amount;
+		while (experience > toNextLevel)
+		{
+			LevelUp();
+		} 
+	}
+	
+	int LevelFormula(int amount)
+	{
+		int flatComponent = 1000;
+		double exponentComponent = 0.25;
+		return int(amount * (flatComponent + flatComponent * ((amount-1) * exponentComponent)));
+	}
+	
+	void LevelUp()
+	{
+		curLevel++;
+		fromPreviousLevel = toNextLevel;
+		toNextLevel = LevelFormula(curLevel);
+		let hpGain = Max(owner.GetMaxHealth(false) - owner.Health,0);
+		owner.A_Print("Level Up!");
+		healthscale += 0.05;
+		damagescale += 0.05;
+		critscale += 0.025;
+		owner.GiveBody(hpGain);
+	}
+	
+	int GetWeaponSwapSpeed()
+	{
+		return 6 + log10(curLevel);
+	}
+	
+	double GetDamageScale()
+	{
+		return damagescale;
+	}
+
+	Default
+	{
+
+	}
+}

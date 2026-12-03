@@ -1,0 +1,15 @@
+Class PPE_Affix abstract
+{
+	string affixTag;
+	abstract void Init();
+}
+
+Class PPE_Prefix : PPE_Affix abstract
+{
+	
+}
+
+Class PPE_Suffix : PPE_Affix abstract
+{
+	
+}

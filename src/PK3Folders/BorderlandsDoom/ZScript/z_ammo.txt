@@ -1,0 +1,19 @@
+class PPE_Bullet : Clip
+{
+   
+}
+
+class PPE_Shell : Shell
+{
+   
+}
+
+class PPE_Rocket : RocketAmmo
+{
+   
+}
+
+class PPE_Cell : Cell
+{
+   
+}

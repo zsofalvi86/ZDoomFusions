@@ -1,39 +1,107 @@
-Class PPE_DukeEventHandler : EventHandler
+Class PPE_LevelEventHandler : EventHandler
 {	
-	int dmgbuffer;
-	int lastquotetime;
-	int lastkilltime;
+	PPE_Global globals;
+	int worldlevel;
+	int spawncount;
+	int plevelspread; int nlevelspread;
 	
+	override void WorldLoaded (WorldEvent e)
+	{
+		if (e.IsReopen)return;
+		globals = PPE_Global.Get();
+		globals.worldlevel++;
+		worldlevel = globals.worldlevel;
+		spawncount = 0;
+	}
+	
+	override void WorldThingSpawned(WorldEvent e)
+	{
+		if (!e.Thing) return; // Check that the Actor is valid
+		
+		let wpn = PPE_WeaponBase(e.Thing);
+		if (wpn) wpn.Init(worldlevel);
+		
+		let chest = PPE_Chest(e.Thing);
+		if (chest) chest.Init(worldlevel);
+		
+		if (e.Thing.bIsMonster)
+		{
+			spawncount++;
+			plevelspread = int((log10(spawncount)));
+			nlevelspread = int(-0.25*(log10(spawncount)));
+			let mlevel = worldlevel + random(nlevelspread,plevelspread);
+			if (mlevel <= 0) mlevel = 1;
+			let levelItem = PPE_Monster(e.Thing.GiveInventoryType("PPE_Monster"));
+			levelItem.Apply(mlevel);
+		}
+		
+		if (e.Thing.bShootable){e.Thing.GiveInventoryType("PPE_DamageReporter");}
+	}
+
 	override void WorldThingDied (WorldEvent e)
 	{
-		if (e.Thing && e.Thing.Target
-		&& e.Thing.bIsMonster && e.Thing.Target.GetClassName() == "PPE_DukePlayer")
+		//let killer = e.Thing.Target;
+		//if (!killer || !killer.player) { return; }
+		if (e.Thing && (e.Thing.bIsMonster || e.Thing.Player))
 		{
-			lastkilltime = level.time;
-			if (e.Thing.GetSpawnHealth() > 1000)
+			let mLevel = worldlevel; //use as fallback
+			let mLevelInv = PPE_Monster(e.Thing.FindInventory("PPE_Monster"));
+			if (mLevelInv) mLevel = mLevelInv.curLevel;
+			let xpGiven = GetXpForKill(e.Thing);
+		
+			PPE_RpgPlayerBase pl;
+			ThinkerIterator	playerFinder = ThinkerIterator.Create("PPE_RpgPlayerBase");
+			Array<PPE_RpgPlayerBase> playerList;
+			while (pl = PPE_RpgPlayerBase(playerFinder.Next())) { playerList.Push(pl); }
+			
+			let playerAmount = playerList.Size();
+			let xpPerPlayer = int((xpGiven * 1.0) / playerAmount);
+			for (int i = 0; i < playerAmount; i++)
 			{
-				e.Thing.Target.GiveInventory("PPE_BossQuote",1);
-				lastquotetime = level.time;
-			}
-			else if (level.time > lastquotetime + 230)
-			{
-				if (e.Thing.health < -1*min(e.Thing.GetSpawnHealth(),150))
+				let ppl = playerList[i];
+				if (ppl && ppl.character)
 				{
-					e.Thing.Target.GiveInventory("PPE_GibQuote",1);
-					lastquotetime = level.time;
-					//console.printf("%s", "gib");
-				}
-				else if (dmgbuffer >= 2500)
-				{
-					dmgbuffer = 0;
-					e.Thing.Target.GiveInventory("PPE_DeathQuote",1);
-					lastquotetime = level.time;
-				}
-				else
-				{
-					dmgbuffer += e.Thing.GetSpawnHealth() + 500 - min(500,(level.time-lastkilltime)*10);
+					let pLevel = ppl.character.curLevel;
+					let xpToPlayer = ModifyXpForLevel(ppl.character.curLevel,mLevel,xpPerPlayer);
+					
+					ppl.character.AddExperience(xpToPlayer);
+					
+					Vector3 ppos = e.Thing.Vec3Offset(0, 0, 24);
+					PPE_FloatingTextAnchor.SpawnText(ppos,ppl,xpToPlayer.." xp","AllGold");
 				}
 			}
 		}
+	}
+	
+	override void WorldThingDamaged (WorldEvent e)
+	{
+		let inflictor = e.DamageSource;
+		if (!inflictor || !inflictor.player) { return; }
+		let rpgplayer = PPE_RpgPlayerBase(inflictor);
+		if (rpgplayer) { rpgplayer.WorldThingDamaged(e); }
+	}
+	
+	int GetXpForKill(Actor thing)
+	{
+		if (thing.Player) return 500;
+		if (thing.bFriendly) return 0;
+		let spawnhealth = thing.GetSpawnHealth();
+		let bonuses = 0;
+		if (spawnhealth <= 500) return spawnhealth + bonuses;
+		else return 500 + int(log10(spawnhealth)*100) + bonuses;
+	}
+	
+	int ModifyXpForLevel(int pLevel, int mLevel, int xp)
+	{
+		if (pLevel >= mLevel) return int(xp * ((mLevel * 1.0) / pLevel));
+		if (pLevel == mLevel-1 || pLevel == mLevel-5) return int(xp * 1.1);
+		if (pLevel == mLevel-2 || pLevel == mLevel-4) return int(xp * 1.175);
+		if (pLevel == mLevel-3) return int(xp * 1.25);
+		return int(xp * (((pLevel - 6) * 1.0) / mLevel));
+	}
+	
+	static clearscope PPE_LevelEventHandler Fetch()
+	{
+		return PPE_LevelEventHandler(Find("PPE_LevelEventHandler"));
 	}
 }

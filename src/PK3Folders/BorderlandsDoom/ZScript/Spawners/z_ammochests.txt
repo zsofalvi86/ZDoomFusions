@@ -1,0 +1,55 @@
+Class PPE_BulletChest : PPE_Chest
+{	
+	override void FillDrops()
+	{
+		AddDrop(5, "PPE_Bullet");
+	}
+	
+	States
+	{
+		Spawn: AMMC A -1; Stop;
+		Open: AMMC B -1; Stop;
+	}
+}
+
+Class PPE_ShellChest : PPE_Chest
+{	
+	override void FillDrops()
+	{
+		AddDrop(5, "PPE_Shell");
+	}
+	
+	States
+	{
+		Spawn: SHLC A -1; Stop;
+		Open: SHLC B -1; Stop;
+	}
+}
+
+Class PPE_RocketChest : PPE_Chest
+{	
+	override void FillDrops()
+	{
+		AddDrop(5, "PPE_Rocket");
+	}
+	
+	States
+	{
+		Spawn: BROC A -1; Stop;
+		Open: BROC B -1; Stop;
+	}
+}
+
+Class PPE_CellChest : PPE_Chest
+{	
+	override void FillDrops()
+	{
+		AddDrop(5, "PPE_Cell");
+	}
+	
+	States
+	{
+		Spawn: CELC A -1; Stop;
+		Open: CELC B -1; Stop;
+	}
+}

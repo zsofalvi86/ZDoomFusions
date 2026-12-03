@@ -1,0 +1,62 @@
+Class PPE_Drop
+{
+	int number;
+	int rarity;
+	class<Inventory> item;
+}
+
+Mixin Class PPE_Drops // host class needs to be abstract!
+{
+	Array<PPE_Drop> drops;  int spawnindexx; int spawnindexy; 
+	Array<PPE_Drop> dropgroup; Array<int> weights; bool altgroup;
+	
+	abstract void FillDrops();
+	
+	void AddDrop(int no, class<Inventory> it, int rarity = 0, double chance = 1)
+	{
+		let doISpawn = frandom(0,1);
+		if (doISpawn > chance) return;
+		let dr = new('PPE_Drop');
+		dr.number = no;
+		dr.item = it;
+		dr.rarity = rarity;
+		drops.Push(dr);
+	}
+	
+	void BeginDropGroup(double chance = 1)
+	{
+		let doISpawn = frandom(0,1);
+		if (doISpawn > chance) return;
+		altgroup = true;
+	}
+	
+	void AddDropAlternative(int no, class<Inventory> it, int rarity = 0, int weight = 100)
+	{
+		if (!altgroup) return;
+		let dr = new('PPE_Drop');
+		dr.number = no;
+		dr.item = it;
+		dr.rarity = rarity;
+		dropgroup.Push(dr);
+		weights.Push(weight);
+	}
+	
+	void EndDropGroup()
+	{
+		if (!altgroup || !weights.Size() || !dropgroup.Size() || weights.Size() != dropgroup.Size()) return;
+		let choice = PPE_Chance.WeightedChance(weights);
+		drops.Push(dropgroup[choice]);
+		altgroup = false;
+		dropGroup.Clear();
+	}
+	
+	class<Inventory>, int GetNextSpawn()
+	{
+		if (spawnindexx >= drops.Size()) return null;
+		let ret = drops[spawnindexx].item;
+		let rar = drops[spawnindexx].rarity;
+		spawnindexy++;
+		if (spawnindexy >= drops[spawnindexx].number) {spawnindexx++;spawnindexy=0;}
+		return ret, rar;
+	}
+}

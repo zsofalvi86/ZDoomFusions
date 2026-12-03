@@ -1,0 +1,9 @@
+Class PPE_SFX_Leech : PPE_Suffix 
+{
+	override void Init(){ affixTag = "LEECH"; }
+}
+
+Class PPE_SFX_Crit : PPE_Suffix 
+{
+	override void Init(){ affixTag = "CRIT"; }
+}

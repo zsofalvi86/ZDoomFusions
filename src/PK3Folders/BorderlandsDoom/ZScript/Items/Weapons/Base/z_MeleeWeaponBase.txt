@@ -1,0 +1,4 @@
+Class PPE_MeleeWeaponBase : PPE_HitscanWeaponBase abstract
+{
+
+}

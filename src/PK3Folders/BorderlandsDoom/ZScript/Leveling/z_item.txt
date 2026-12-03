@@ -1,0 +1,16 @@
+Mixin Class PPE_ItemLevel
+{
+	int curLevel; bool inited;
+	
+	void Init(int worldlevel)
+	{
+		if (inited) return;
+		inited = true;
+		curlevel = worldlevel;
+		OnInit();
+	}
+	
+	virtual void OnInit()
+	{
+	}
+}

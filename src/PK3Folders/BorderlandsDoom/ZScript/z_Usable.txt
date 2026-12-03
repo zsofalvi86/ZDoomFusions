@@ -1,0 +1,62 @@
+Class PPE_CustomBase : Inventory abstract
+{
+	mixin PPE_Useable;
+	
+	virtual void WorldThingDied (WorldEvent e)
+	{
+	}
+	
+	virtual void WorldThingDamaged (WorldEvent e)
+	{
+	}
+	
+	Default
+	{
+
+	}
+}
+
+Mixin Class PPE_Useable
+{	
+	virtual bool ReactToUse(Actor toucher)
+	{
+		return false;
+	}
+}
+
+Mixin Class PPE_LongUseable
+{
+	Actor user;
+	int useTicks;
+	
+	virtual bool StartUse(Actor toucher)
+	{
+		if (user == toucher)
+		{
+			useTicks++;
+		}
+		else
+		{
+			useTicks = 0;
+		}
+		user = toucher;
+		
+		if (useTicks >= 32)
+		{
+			StopUse(toucher);
+			return LongPressUse(toucher);
+		}
+		return false;
+	}
+	
+	virtual void StopUse(Actor toucher)
+	{
+		useTicks = 0;
+		user = null;
+	}
+	
+	virtual bool LongPressUse (Actor toucher)
+	{
+		return false;
+	}
+}

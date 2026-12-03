@@ -1,0 +1,65 @@
+Class PPE_Chest : PPE_SpawnerLvl abstract
+{
+	mixin PPE_Drops;
+	int tic; 
+	bool opened; bool hasItems;
+	
+	Override void OnInit()
+	{
+		//console.printf("CH_Init: "..curlevel);
+	}
+
+	override bool ReactToUse(Actor toucher)
+	{
+		if (opened) return false;
+		FillDrops();
+		opened = hasItems = true;
+		SetStateLabel("Open");
+		return true;
+	}
+	
+	override void Tick()
+	{
+		Super.Tick();
+		if (!hasItems || !opened) return;
+		if (tic == 0)
+		{
+			class<Inventory> nextSpawn; int nextRarity;
+			[nextSpawn, nextRarity] = GetNextSpawn(); 
+			if (nextSpawn)
+			{
+				A_SpawnPermanent(nextSpawn);
+				let nwspawn = PPE_WeaponBase(lastspawn); if(nwspawn) nwspawn.rarity = nextRarity;
+				lastspawn.A_ChangeVelocity(frandom(-3,3),frandom(-3,3),5);
+				LevelLastSpawn(curLevel);
+			}
+			hasItems = nextSpawn;
+		}
+		Timer();
+	}
+	
+	void Timer()
+	{
+		if (tic <= 0) {tic = 8;}
+		else {tic--;}
+	}
+	
+	override bool TryPickup(in out Actor toucher)
+	{
+		ReactToUse(toucher);
+		return false;
+	}
+	
+	States
+	{
+		Spawn: BROC A -1; Stop;
+		Open: BROC B -1; Stop;
+	}
+
+	Default
+	{
+		+DONTGIB;
+		-INVENTORY.AUTOACTIVATE;
+		-INVENTORY.ALWAYSPICKUP;
+	}
+}

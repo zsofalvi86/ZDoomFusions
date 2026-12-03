@@ -1,0 +1,194 @@
+Class PPE_ShotgunChest : PPE_Chest
+{	
+	override void FillDrops()
+	{
+		BeginDropGroup(0.2);
+			AddDropAlternative(1, "PPE_Shotgun", 4, 100);
+			AddDropAlternative(1, "PPE_Shotgun", 5, 80);
+		EndDropGroup();
+		BeginDropGroup(0.6);
+			AddDropAlternative(1, "PPE_Shotgun", 2, 100);
+			AddDropAlternative(1, "PPE_Shotgun", 3, 75);
+			AddDropAlternative(1, "PPE_Shotgun", 4, 50);
+		EndDropGroup();
+		BeginDropGroup();
+			AddDropAlternative(1, "PPE_Shotgun", 0, 100);
+			AddDropAlternative(1, "PPE_Shotgun", 1, 75);
+			AddDropAlternative(1, "PPE_Shotgun", 2, 50);
+		EndDropGroup();
+		AddDrop(2, "PPE_Shell");
+	}
+	
+	States
+	{
+		Spawn: SHTC A -1; Stop;
+		Open: SHTC B -1; Stop;
+	}
+}
+
+Class PPE_SuperShotgunChest : PPE_Chest
+{	
+	override void FillDrops()
+	{
+		BeginDropGroup(0.15);
+			AddDropAlternative(1, "PPE_SuperShotgun", 4, 100);
+			AddDropAlternative(1, "PPE_SuperShotgun", 5, 60);
+		EndDropGroup();
+		BeginDropGroup(0.5);
+			AddDropAlternative(1, "PPE_SuperShotgun", 2, 100);
+			AddDropAlternative(1, "PPE_SuperShotgun", 3, 50);
+			AddDropAlternative(1, "PPE_SuperShotgun", 4, 25);
+		EndDropGroup();
+		BeginDropGroup();
+			AddDropAlternative(1, "PPE_SuperShotgun", 0, 100);
+			AddDropAlternative(1, "PPE_SuperShotgun", 1, 75);
+			AddDropAlternative(1, "PPE_SuperShotgun", 2, 50);
+		EndDropGroup();
+		AddDrop(2, "PPE_Shell");
+	}
+	
+	States
+	{
+		Spawn: SSGC A -1; Stop;
+		Open: SSGC B -1; Stop;
+	}
+}
+
+Class PPE_ChaingunChest : PPE_Chest
+{	
+	override void FillDrops()
+	{
+		BeginDropGroup(0.2);
+			AddDropAlternative(1, "PPE_Chaingun", 4, 100);
+			AddDropAlternative(1, "PPE_Chaingun", 5, 80);
+		EndDropGroup();
+		BeginDropGroup(0.6);
+			AddDropAlternative(1, "PPE_Chaingun", 2, 100);
+			AddDropAlternative(1, "PPE_Chaingun", 3, 75);
+			AddDropAlternative(1, "PPE_Chaingun", 4, 50);
+		EndDropGroup();
+		BeginDropGroup();
+			AddDropAlternative(1, "PPE_Chaingun", 0, 100);
+			AddDropAlternative(1, "PPE_Chaingun", 1, 75);
+			AddDropAlternative(1, "PPE_Chaingun", 2, 50);
+		EndDropGroup();
+		AddDrop(2, "PPE_Bullet");
+	}
+	
+	States
+	{
+		Spawn: CHGC A -1; Stop;
+		Open: CHGC B -1; Stop;
+	}
+}
+
+Class PPE_RocketLauncherChest : PPE_Chest
+{	
+	override void FillDrops()
+	{
+		BeginDropGroup(0.15);
+			AddDropAlternative(1, "PPE_RocketLauncher", 4, 100);
+			AddDropAlternative(1, "PPE_RocketLauncher", 5, 60);
+		EndDropGroup();
+		BeginDropGroup(0.5);
+			AddDropAlternative(1, "PPE_RocketLauncher", 2, 100);
+			AddDropAlternative(1, "PPE_RocketLauncher", 3, 50);
+			AddDropAlternative(1, "PPE_RocketLauncher", 4, 25);
+		EndDropGroup();
+		BeginDropGroup();
+			AddDropAlternative(1, "PPE_RocketLauncher", 0, 100);
+			AddDropAlternative(1, "PPE_RocketLauncher", 1, 75);
+			AddDropAlternative(1, "PPE_RocketLauncher", 2, 50);
+		EndDropGroup();
+		AddDrop(2, "PPE_Rocket");
+	}
+	
+	States
+	{
+		Spawn: ROKC A -1; Stop;
+		Open: ROKC B -1; Stop;
+	}
+}
+
+Class PPE_PlasmaRifleChest : PPE_Chest
+{	
+	override void FillDrops()
+	{
+		BeginDropGroup(0.2);
+			AddDropAlternative(1, "PPE_PlasmaRifle", 4, 100);
+			AddDropAlternative(1, "PPE_PlasmaRifle", 5, 80);
+		EndDropGroup();
+		BeginDropGroup(0.6);
+			AddDropAlternative(1, "PPE_PlasmaRifle", 2, 100);
+			AddDropAlternative(1, "PPE_PlasmaRifle", 3, 75);
+			AddDropAlternative(1, "PPE_PlasmaRifle", 4, 50);
+		EndDropGroup();
+		BeginDropGroup();
+			AddDropAlternative(1, "PPE_PlasmaRifle", 0, 100);
+			AddDropAlternative(1, "PPE_PlasmaRifle", 1, 75);
+			AddDropAlternative(1, "PPE_PlasmaRifle", 2, 50);
+		EndDropGroup();
+		AddDrop(2, "PPE_Cell");
+	}
+	
+	States
+	{
+		Spawn: PLAC A -1; Stop;
+		Open: PLAC B -1; Stop;
+	}
+}
+
+Class PPE_BFG9000Chest : PPE_Chest
+{	
+	override void FillDrops()
+	{
+		BeginDropGroup(0.15);
+			AddDropAlternative(1, "PPE_BFG9000", 4, 100);
+			AddDropAlternative(1, "PPE_BFG9000", 5, 60);
+		EndDropGroup();
+		BeginDropGroup(0.5);
+			AddDropAlternative(1, "PPE_BFG9000", 2, 100);
+			AddDropAlternative(1, "PPE_BFG9000", 3, 50);
+			AddDropAlternative(1, "PPE_BFG9000", 4, 25);
+		EndDropGroup();
+		BeginDropGroup();
+			AddDropAlternative(1, "PPE_BFG9000", 0, 100);
+			AddDropAlternative(1, "PPE_BFG9000", 1, 75);
+			AddDropAlternative(1, "PPE_BFG9000", 2, 50);
+		EndDropGroup();
+		AddDrop(2, "PPE_Cell");
+	}
+	
+	States
+	{
+		Spawn: BFUC A -1; Stop;
+		Open: BFUC B -1; Stop;
+	}
+}
+
+Class PPE_ChainsawChest : PPE_Chest
+{	
+	override void FillDrops()
+	{
+		BeginDropGroup(0.15);
+			AddDropAlternative(1, "PPE_Chainsaw", 4, 100);
+			AddDropAlternative(1, "PPE_Chainsaw", 5, 60);
+		EndDropGroup();
+		BeginDropGroup(0.5);
+			AddDropAlternative(1, "PPE_Chainsaw", 2, 100);
+			AddDropAlternative(1, "PPE_Chainsaw", 3, 50);
+			AddDropAlternative(1, "PPE_Chainsaw", 4, 25);
+		EndDropGroup();
+		BeginDropGroup();
+			AddDropAlternative(1, "PPE_Chainsaw", 0, 100);
+			AddDropAlternative(1, "PPE_Chainsaw", 1, 75);
+			AddDropAlternative(1, "PPE_Chainsaw", 2, 50);
+		EndDropGroup();
+	}
+	
+	States
+	{
+		Spawn: CSWC A -1; Stop;
+		Open: CSWC B -1; Stop;
+	}
+}

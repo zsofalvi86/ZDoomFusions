@@ -1,0 +1,61 @@
+Class PPE_ShotgunDrop : PPE_DropCache
+{	
+	override void FillDrops()
+	{
+		AddDrop(1, "PPE_Shotgun");
+		AddDrop(2, "Shell");
+	}
+}
+
+Class PPE_SuperShotgunDrop : PPE_DropCache
+{	
+	override void FillDrops()
+	{
+		AddDrop(1, "PPE_SuperShotgun");
+		AddDrop(2, "Shell");
+	}
+}
+
+Class PPE_ChaingunDrop : PPE_DropCache
+{	
+	override void FillDrops()
+	{
+		AddDrop(1, "PPE_Chaingun");
+		AddDrop(2, "Clip");
+	}
+}
+
+Class PPE_RocketLauncherDrop : PPE_DropCache
+{	
+	override void FillDrops()
+	{
+		AddDrop(1, "PPE_RocketLauncher");
+		AddDrop(2, "RocketAmmo");
+	}
+}
+
+Class PPE_PlasmaRifleDrop : PPE_DropCache
+{	
+	override void FillDrops()
+	{
+		AddDrop(1, "PPE_PlasmaRifle");
+		AddDrop(2, "Cell");
+	}
+}
+
+Class PPE_BFG9000Drop : PPE_DropCache
+{	
+	override void FillDrops()
+	{
+		AddDrop(1, "PPE_BFG9000");
+		AddDrop(2, "Cell");
+	}
+}
+
+Class PPE_ChainsawDrop : PPE_DropCache
+{	
+	override void FillDrops()
+	{
+		AddDrop(1, "PPE_Chainsaw");
+	}
+}

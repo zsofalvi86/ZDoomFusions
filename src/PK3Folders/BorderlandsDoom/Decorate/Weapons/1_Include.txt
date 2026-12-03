@@ -1,0 +1,10 @@
+#Include Decorate/Weapons/2_WBase.txt
+#Include Decorate/Weapons/Knuckle.txt
+#Include Decorate/Weapons/Chainsaw.txt
+#Include Decorate/Weapons/Pistol.txt
+#Include Decorate/Weapons/Shotgun.txt
+#Include Decorate/Weapons/SuperShotgun.txt
+#Include Decorate/Weapons/Chaingun.txt
+#Include Decorate/Weapons/RocketLauncher.txt
+#Include Decorate/Weapons/PlasmaRifle.txt
+#Include Decorate/Weapons/BFG9000.txt

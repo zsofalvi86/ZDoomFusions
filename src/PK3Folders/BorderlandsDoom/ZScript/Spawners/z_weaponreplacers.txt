@@ -1,0 +1,62 @@
+Class PPE_ShotgunSpawn : PPE_ReplacerCache replaces Shotgun
+{	
+	Default
+	{
+		PPE_DroppableSpawner.SpawnAs "PPE_ShotgunChest";
+		PPE_DroppableSpawner.DropAs "PPE_ShotgunDrop";
+	}
+}
+
+Class PPE_SuperShotgunSpawn : PPE_ReplacerCache replaces SuperShotgun
+{	
+	Default
+	{
+		PPE_DroppableSpawner.SpawnAs "PPE_SuperShotgunChest";
+		PPE_DroppableSpawner.DropAs "PPE_SuperShotgunDrop";
+	}
+}
+
+Class PPE_ChaingunSpawn : PPE_ReplacerCache replaces Chaingun
+{	
+	Default
+	{
+		PPE_DroppableSpawner.SpawnAs "PPE_ChaingunChest";
+		PPE_DroppableSpawner.DropAs "PPE_ChaingunDrop";
+	}
+}
+
+Class PPE_RocketLauncherSpawn : PPE_ReplacerCache replaces RocketLauncher
+{	
+	Default
+	{
+		PPE_DroppableSpawner.SpawnAs "PPE_RocketLauncherChest";
+		PPE_DroppableSpawner.DropAs "PPE_RocketLauncherDrop";
+	}
+}
+
+Class PPE_PlasmaRifleSpawn : PPE_ReplacerCache replaces PlasmaRifle
+{	
+	Default
+	{
+		PPE_DroppableSpawner.SpawnAs "PPE_PlasmaRifleChest";
+		PPE_DroppableSpawner.DropAs "PPE_PlasmaRifleDrop";
+	}
+}
+
+Class PPE_BFG9000Spawn : PPE_ReplacerCache replaces BFG9000
+{	
+	Default
+	{
+		PPE_DroppableSpawner.SpawnAs "PPE_BFG9000Chest";
+		PPE_DroppableSpawner.DropAs "PPE_BFG9000Drop";
+	}
+}
+
+Class PPE_ChainsawSpawn : PPE_ReplacerCache replaces Chainsaw
+{	
+	Default
+	{
+		PPE_DroppableSpawner.SpawnAs "PPE_ChainsawChest";
+		PPE_DroppableSpawner.DropAs "PPE_ChainsawDrop";
+	}
+}

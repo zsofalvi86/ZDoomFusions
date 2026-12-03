@@ -1,0 +1,71 @@
+Class PPE_ClipSpawn : PPE_ReplacerCache replaces Clip
+{	
+	Default
+	{
+		PPE_DroppableSpawner.SpawnAs "PPE_Bullet";
+		PPE_DroppableSpawner.DropAs "PPE_BulletDrop";
+	}
+}
+
+Class PPE_ClipBoxSpawn : PPE_ReplacerCache replaces ClipBox
+{	
+	Default
+	{
+		PPE_DroppableSpawner.SpawnAs "PPE_BulletChest";
+		PPE_DroppableSpawner.DropAs "PPE_BulletBoxDrop";
+	}
+}
+
+Class PPE_ShellSpawn : PPE_ReplacerCache replaces Shell
+{	
+	Default
+	{
+		PPE_DroppableSpawner.SpawnAs "PPE_Shell";
+		PPE_DroppableSpawner.DropAs "PPE_ShellDrop";
+	}
+}
+
+Class PPE_ShellBoxSpawn : PPE_ReplacerCache replaces ShellBox
+{	
+	Default
+	{
+		PPE_DroppableSpawner.SpawnAs "PPE_ShellChest";
+		PPE_DroppableSpawner.DropAs "PPE_ShellBoxDrop";
+	}
+}
+
+Class PPE_RocketAmmoSpawn : PPE_ReplacerCache replaces RocketAmmo
+{	
+	Default
+	{
+		PPE_DroppableSpawner.SpawnAs "PPE_Rocket";
+		PPE_DroppableSpawner.DropAs "PPE_RocketDrop";
+	}
+}
+
+Class PPE_RocketBoxSpawn : PPE_ReplacerCache replaces RocketBox
+{	
+	Default
+	{
+		PPE_DroppableSpawner.SpawnAs "PPE_RocketChest";
+		PPE_DroppableSpawner.DropAs "PPE_RocketBoxDrop";
+	}
+}
+
+Class PPE_CellSpawn : PPE_ReplacerCache replaces Cell
+{	
+	Default
+	{
+		PPE_DroppableSpawner.SpawnAs "PPE_Cell";
+		PPE_DroppableSpawner.DropAs "PPE_CellDrop";
+	}
+}
+
+Class PPE_CellPackSpawn : PPE_ReplacerCache replaces CellPack
+{	
+	Default
+	{
+		PPE_DroppableSpawner.SpawnAs "PPE_CellChest";
+		PPE_DroppableSpawner.DropAs "PPE_CellBoxDrop";
+	}
+}

@@ -1,0 +1,39 @@
+Class PPE_FloatingTextBase : Actor
+{
+	string fontSprite;
+	uint8 fontFrame;
+	double xofs;
+	double yofs;
+	double zofs;
+	override void PostBeginPlay()
+	{
+		sprite = GetSpriteIndex(fontSprite);
+		frame = fontFrame;
+	}
+	
+	override void Tick()
+	{
+		super.Tick();
+		Warp(master, xofs, yofs, zofs, 0, WARPF_NOCHECKPOSITION|WARPF_COPYVELOCITY|WARPF_COPYINTERPOLATION);
+	}
+	
+	Default
+	{
+		RenderStyle 'Translucent';
+		Alpha 1.0;
+		-SOLID;
+		+NOBLOCKMAP;
+		+NOGRAVITY;
+		+NOBLOCKMONST;
+		+THRUACTORS;
+		+NOINTERACTION;
+		+NOSPRITESHADOW;
+		+INVISIBLEINMIRRORS;
+	}
+	
+	States 
+	{
+		Spawn: #### # 10 Bright; #### # 1 Bright A_FadeOut(0.1, 1); Wait;
+		Cache: FNT1 A 0; FNT2 A 0; FNT3 A 0; FNT4 A 0; FNT5 A 0; FNT6 A 0; Stop;
+	}
+}

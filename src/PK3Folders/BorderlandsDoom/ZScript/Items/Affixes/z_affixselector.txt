@@ -1,0 +1,36 @@
+Mixin Class PPE_AffixSelector // host class needs to be abstract!
+{
+	Array<class<PPE_Prefix> > prefixes;
+	Array<int> prefixWeights;
+	Array<class<PPE_Suffix> > suffixes; 
+	Array<int> suffixWeights;
+	int spawnindexx; int spawnindexy;
+	
+	void AddPrefix(class<PPE_Prefix> pfx, int weight)
+	{
+		prefixes.Push(pfx);
+		prefixWeights.Push(weight);
+	}
+	
+	void AddSuffix(class<PPE_Suffix> sfx, int weight)
+	{
+		suffixes.Push(sfx);
+		suffixWeights.Push(weight);
+	}
+	
+	PPE_Prefix GetPrefix()
+	{
+		let index = PPE_Chance.WeightedChance(prefixWeights);
+		let ret = PPE_Prefix(new(prefixes[index]));
+		ret.Init();
+		return ret;
+	}
+	
+	PPE_Suffix GetSuffix()
+	{
+		let index = PPE_Chance.WeightedChance(suffixWeights);
+		let ret = PPE_Suffix(new(suffixes[index]));
+		ret.Init();
+		return ret;
+	}
+}

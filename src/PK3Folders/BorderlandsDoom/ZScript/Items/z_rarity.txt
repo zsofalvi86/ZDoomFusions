@@ -1,0 +1,4 @@
+Mixin Class PPE_Rarity
+{
+	int rarity;
+}

@@ -1,0 +1,66 @@
+Class PPE_DamageReporter : Inventory
+{
+	Array<PPE_DamageReport> reports;
+	int skip;
+		
+	override void Tick()
+	{
+		if (skip > 0) {skip--; return;}
+		skip = 2;
+		SpawnDamageText();
+	}
+	
+	override void DetachFromOwner()
+	{
+		SpawnDamageText();
+	}
+	
+	void SpawnDamageText()
+	{
+		for (let i=0;i<reports.Size();i++)
+		{
+			float targetHeight = owner.height; //(owner.health > 0) ? owner.height : (owner.height * 4);
+			if (owner.bCorpse && !owner.bIceCorpse) targetHeight *= 4;
+			let tpos = owner.pos + (0, 0, targetHeight - 16);
+			
+			let translate = "AllGrey";
+			if (reports[i].damageType == "ice") translate = "AllLightBlue";
+			if (reports[i].damageType == "fire") translate = "AllOrange";
+			if (reports[i].damageType == "electric") translate = "AllBlue";
+			if (reports[i].damageType == "poison") translate = "AllGreen";
+			
+			let anchor = PPE_FloatingTextAnchor.SpawnText(tpos,reports[i].source,reports[i].amount.."",translate);
+		
+		}
+		reports.clear();
+	}
+	
+	override void ModifyDamage(int damage, Name damageType, out int newdamage, bool passive, Actor inflictor, Actor source, int flags)
+	{
+		newdamage = damage;
+		if (!passive || !source) return;
+		
+		for (let i=0;i<reports.Size();i++)
+		{
+			if (reports[i].damageType == damageType && reports[i].source == source)
+			{
+				reports[i].amount += damage;
+				return;
+			}
+		}
+		
+		let dr = new('PPE_DamageReport');
+		dr.amount = damage;
+		dr.source = source;
+		dr.damageType = damageType;
+		reports.Push(dr);
+		
+	}
+}
+
+Class PPE_DamageReport
+{
+	int amount;
+	Actor source;
+	Name damageType;
+}

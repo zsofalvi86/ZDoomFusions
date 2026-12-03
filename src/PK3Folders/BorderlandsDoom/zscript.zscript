@@ -1,13 +1,61 @@
 
 version "3.5"
 
+#include "zscript/z_global.txt"
+#include "zscript/z_chance.txt"
 #include "zscript/z_event.txt"
 
-#include "zscript/z_player.txt"
+#include "zscript/z_Usable.txt"
+
 #include "zscript/z_ammo.txt"
-#include "zscript/z_armor.txt"
-#include "zscript/z_plasmabeam.txt"
-#include "zscript/z_bfg.txt"
-#include "zscript/z_q2damage.txt"
-#include "zscript/z_silencer.txt"
-#include "zscript/z_spawner.txt"
+
+#include "zscript/FloatingText/z_FloatingTextBase.txt"
+#include "zscript/FloatingText/z_FloatingTextAnchor.txt"
+#include "zscript/FloatingText/z_DamageReport.txt"
+
+#include "zscript/Player/z_player.txt"
+#include "zscript/Player/z_LongPresser.txt"
+#include "zscript/Player/z_SightIdentifier.txt"
+
+#include "zscript/HUD/z_hud.txt"
+#include "zscript/HUD/z_althud.txt"
+
+#include "zscript/Leveling/z_character.txt"
+#include "zscript/Leveling/z_monster.txt"
+#include "zscript/Leveling/z_item.txt"
+
+#include "zscript/Items/z_rarity.txt"
+
+#include "zscript/Items/Affixes/z_affix.txt"
+#include "zscript/Items/Affixes/z_affixselector.txt"
+#include "zscript/Items/Affixes/z_prefix.txt"
+#include "zscript/Items/Affixes/z_suffix.txt"
+
+#include "zscript/Items/Weapons/Base/z_weaponbase.txt"
+#include "zscript/Items/Weapons/Base/z_elemental.txt"
+#include "zscript/Items/Weapons/Base/z_missilebase.txt"
+#include "zscript/Items/Weapons/Base/z_HitscanWeaponBase.txt"
+#include "zscript/Items/Weapons/Base/z_MeleeWeaponBase.txt"
+#include "zscript/Items/Weapons/Base/z_BulletWeaponBase.txt"
+#include "zscript/Items/Weapons/Base/z_ShellWeaponBase.txt"
+#include "zscript/Items/Weapons/Damage/z_Dot.txt"
+#include "zscript/Items/Weapons/z_KnuckleBase.txt"
+#include "zscript/Items/Weapons/z_PistolBase.txt"
+#include "zscript/Items/Weapons/z_ShotgunBase.txt"
+#include "zscript/Items/Weapons/z_SuperShotgunBase.txt"
+#include "zscript/Items/Weapons/z_ChaingunBase.txt"
+#include "zscript/Items/Weapons/z_RocketLauncherBase.txt"
+#include "zscript/Items/Weapons/z_PlasmaRifleBase.txt"
+#include "zscript/Items/Weapons/z_BFG9000Base.txt"
+#include "zscript/Items/Weapons/z_ChainsawBase.txt"
+
+#include "zscript/Spawners/Base/z_drop.txt"
+#include "zscript/Spawners/Base/z_spawner.txt"
+#include "zscript/Spawners/Base/z_chest.txt"
+#include "zscript/Spawners/Base/z_dropCache.txt"
+#include "zscript/Spawners/z_weaponreplacers.txt"
+#include "zscript/Spawners/z_weaponchests.txt"
+#include "zscript/Spawners/z_weapondrops.txt"
+#include "zscript/Spawners/z_ammoreplacers.txt"
+#include "zscript/Spawners/z_ammochests.txt"
+#include "zscript/Spawners/z_ammodrops.txt"

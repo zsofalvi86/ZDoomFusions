@@ -1,0 +1,21 @@
+Class PPE_HitscanWeaponBase : PPE_WeaponBase abstract
+{
+	Override void ModifyDamage(int damage, Name damageType, out int newdamage, bool passive, Actor inflictor, Actor source, int flags)
+	{
+		if (source && owner && owner.Player && owner.Player.mo)
+		{
+			if (passive) //passive = taking dmg
+			{
+				newdamage = damage;
+			}
+			else
+			{
+				if ((owner.pos.z - source.pos.z) >= (source.height - 18))
+				{
+					newdamage = damage*critdmg;
+				}
+				newdamage = damage;
+			}
+		}
+	}
+}

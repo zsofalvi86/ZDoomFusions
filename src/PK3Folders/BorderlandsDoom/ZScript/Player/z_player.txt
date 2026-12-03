@@ -1,0 +1,162 @@
+Class PPE_RpgPlayerBase : DoomPlayer
+{
+	mixin PPE_LongPresser; mixin PPE_SightIdentifier;
+	PPE_Character character;
+	PPE_Global globals;
+	int tic;
+	double tilt; double desiredTilt; double dmgTilt; double bobtilt;
+	const maxtilt = 1.5;
+	
+	
+	Override void PostBeginPlay()
+	{
+		Super.PostBeginPlay();
+		if (!player || !player.mo || player.mo != self){return;}
+		
+		character = PPE_Character(GiveInventoryType("PPE_Character"));
+		let kn = PPE_WeaponBase(GiveInventoryType("PPE_Knuckle"));
+		kn.Init(1);
+		let ps = PPE_WeaponBase(GiveInventoryType("PPE_Pistol"));
+		ps.Init(1);
+		globals = PPE_Global.Get();
+		
+	}
+
+	Override void Tick ()
+	{
+		Super.Tick();
+		if (!player || !player.mo || player.mo != self){return;}
+		
+		Timer();
+		SetTilt();
+		CheckLongPressPickup();
+		SightIdentify();
+	}
+	
+	void Timer()
+	{
+		if (tic <= 0) {tic = 35;}
+		else {tic--;}
+	}
+	
+	void SetTilt()
+	{
+		int insm = GetPlayerInput(MODINPUT_SIDEMOVE);
+		bool left = insm < -1000;
+		bool right = insm > 1000;
+	
+		if (left && !right) {desiredTilt = -maxtilt;}
+		else if (right && !left) {desiredTilt = maxtilt;}
+		else {desiredTilt = 0;}
+		if(tilt < desiredTilt) {tilt += 0.45;}
+		if(tilt > desiredTilt) {tilt -= 0.45;}
+
+		A_SetRoll(tilt - dmgTilt);
+		
+		dmgTilt -= 0.45;
+		if(dmgTilt<0) { dmgTilt = 0; }
+	}
+	
+	Override bool OnGiveSecret(bool printmsg, bool playsound)
+	{
+		let ret = Super.OnGiveSecret(printmsg, playsound);
+		let xpGiven = 50 + globals.worldlevel * 50;
+		if (ret) character.AddExperience(xpGiven);
+		Vector2 ofs = RotateVector((72, 0), self.angle); 
+		Vector3 ppos = Vec3Offset(ofs.x, ofs.y, 40);
+		PPE_FloatingTextAnchor.SpawnText(ppos,self,xpGiven.." xp","AllGold");
+		return ret;
+	}
+	
+	
+	void WorldThingDied (WorldEvent e)
+	{
+
+	}
+	
+	void WorldThingDamaged (WorldEvent e)
+	{	
+		
+		
+	}
+	
+	Override int TakeSpecialDamage(Actor inflictor, Actor source, int damage, Name damagetype)
+	{
+		if (source && AngleTo(source) >= 180) dmgTilt += damage / 8.0;
+		else dmgTilt -= damage / 8.0;
+		if (dmgTilt > (maxtilt*4)) {dmgTilt = maxtilt*4;}
+		return Super.TakeSpecialDamage(inflictor, source, damage, damagetype);
+	}
+	
+	Override int GetMaxHealth(bool withupgrades)
+	{
+		int ret = int(MaxHealth * character.healthscale);
+		if (withupgrades) ret += stamina + BonusHealth;
+		return ret;
+	}
+	
+
+	Default
+	{
+		Mass 100;
+		PainChance 255;
+		Gravity 1.0;
+		Species "Player";
+		Player.StartItem "Clip", 50;
+		Player.MaxHealth 100;
+		Player.DisplayName "Doom Slayer";
+	}
+	
+	States
+	{
+	Spawn:
+		PLAY A -1;
+		Loop;
+	See:
+		PLAY ABCD 4;
+		Loop;
+	Missile:
+		PLAY E 12;
+		Goto Spawn;
+	Melee:
+		PLAY F 6 BRIGHT;
+		Goto Missile;
+	Pain:
+		PLAY G 4;
+		PLAY G 4 A_Pain();
+		Goto Spawn;
+	Death:
+		PLAY H 0 A_PlayerSkinCheck("AltSkinDeath");
+	Death1:
+		PLAY H 10;
+		PLAY I 10 A_PlayerScream();
+		PLAY J 10 A_NoBlocking();
+		PLAY KLM 10;
+		PLAY N -1;
+		Stop;
+	XDeath:
+		PLAY O 0 A_PlayerSkinCheck("AltSkinXDeath");
+	XDeath1:
+		PLAY O 5;
+		PLAY P 5 A_XScream();
+		PLAY Q 5 A_NoBlocking();
+		PLAY RSTUV 5;
+		PLAY W -1;
+		Stop;
+	AltSkinDeath:
+		PLAY H 6;
+		PLAY I 6 A_PlayerScream();
+		PLAY JK 6;
+		PLAY L 6 A_NoBlocking();
+		PLAY MNO 6;
+		PLAY P -1;
+		Stop;
+	AltSkinXDeath:
+		PLAY Q 5 A_PlayerScream();
+		PLAY R 0 A_NoBlocking();
+		PLAY R 5 A_SkullPop();
+		PLAY STUVWX 5;
+		PLAY Y -1;
+		Stop;
+	}
+}

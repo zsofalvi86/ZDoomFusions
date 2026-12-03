@@ -1,0 +1,70 @@
+actor PPE_RocketLauncher : PPE_RocketLauncherBase
+{
+	Tag "$TAG_PPE_RL"
+	Inventory.PickupSound "weapons/rocket/pickup"
+	Weapon.UpSound "weapons/rocket/up"
+	Weapon.SelectionOrder 2500
+	Weapon.AmmoUse 1
+	Weapon.AmmoGive 0
+	//Weapon.AmmoType "PPE_Rockets"
+	Weapon.AmmoType "RocketAmmo"
+	Weapon.SlotNumber 5
+	Weapon.SlotPriority 9
+	+NOAUTOFIRE
+	PPE_WeaponBase.Damage 60,120
+	States
+	{
+	Ready.Ready:
+		QRLG A 1 A_WeaponReady2(WRF_ALLOWRELOAD|WRF_ALLOWUSER1|WRF_ALLOWUSER2)
+		Loop
+	Fire:
+		TNT1 A 0 A_AlertMonsters
+		TNT1 A 0 A_GunFlash
+		TNT1 A 0 A_FireCustomMissile("PPE_RLRocket",0,1,0,1,1,0)
+		TNT1 A 0 A_PlaySound("weapons/rocket/fire",1)
+		QRLF ABCD 2 bright
+		QRLG A 12
+		TNT1 A 0 A_ReFire
+    	Goto Ready.Ready
+	Flash:
+    	TNT1 A 1 A_Light1
+		TNT1 AAAAAA 1 A_SetPitch(pitch-0.4)
+		TNT1 A 0 A_Light2
+		TNT1 AAA 1 A_SetPitch(pitch+0.8)
+		Goto LightDone
+	Spawn:
+		QRLP A -1
+		Stop
+   }
+}
+
+actor PPE_RLRocket : PPE_SlowMissileBase
+{
+	Speed 35
+	Damage (96)
+	SeeSound ""
+	DeathSound "weapons/rocket/explode"
+	Obituary "$OB_MPROCKET"
+	DamageType "Quake1Rocket"
+	+ROCKETTRAIL
+	States
+	{
+	Spawn:
+		TNT1 A 0
+		TNT1 A 0 A_PlaySound("weapons/rocket/fly",6,1,1)
+	Loopy:
+		MISL A 1 bright
+		Loop
+	Death: // 40, 80
+		TNT1 A 0 A_StopSound(6)
+		TNT1 A 0 A_Explode(40,128,1,0,128,0,0,"None","Normal")
+		TNT1 A 0 A_Explode(80,128,1,0,0,0,0,"None","Normal")
+		TNT1 A 0 A_Quake(4,5,0,224,"")
+		TNT1 A 0 A_Quake(2,6,0,512,"")
+		TNT1 A 0 A_Quake(1,6,0,3072,"")
+		//TNT1 A 0 A_SpawnItem("PPE_RedQuakeExplo")
+		BMXP A 4 bright
+		BMXP BCDEF 3 bright
+		Stop
+	}
+}

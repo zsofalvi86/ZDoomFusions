@@ -60,47 +60,38 @@ GOTMAGSLUG = "Picked up 2 magnesium slugs.";
 GOTMAGSLUGBOX = "Picked up a box of magnesium slugs.";
 GOTBACKPACK = "Picked up a backpack full of ammo!";
 
-// Guns
-GOT_PPE_BLS = "You got the Blaster!";
-GOT_PPE_CS = "You got the Chainsaw!";
-GOT_PPE_SG = "You got the Shotgun!";
-GOT_PPE_SSG = "You got the Super Shotgun!";
-GOT_PPE_MG = "You got the Machinegun!";
-GOT_PPE_CG = "You got the Chaingun!";
-GOT_PPE_ETF = "You got the ETF Rifle!";
-GOT_PPE_HG = "You got the Hand Grenade!";
-GOT_PPE_HGT = "You got the Tesla Mine!";
-GOT_PPE_GL = "You got the Grenade Launcher!";
-GOT_PPE_RL = "You got the Rocket Launcher!";
-GOT_PPE_PXL = "You got the Proximity Launcher!";
-GOT_PPE_RIP = "You got the Ion Ripper!";
-GOT_PPE_HYB = "You got the Hyperblaster!";
-GOT_PPE_PB = "You got the Plasma Beam!";
-GOT_PPE_RG = "You got the Railgun!";
-GOT_PPE_PHX = "You got the Phalanx Particle Cannon!";
-GOT_PPE_BFG = "You got the BFG10k!";
-GOT_PPE_TRP = "You got the Trap!";
+// Weapon Pickup Affixes
+GOTWEAPONPRE = "You got the ";
+GOTWEAPONPOST = "!";
 
-// Gun Tags
-TAG_PPE_BLS = "Blaster";
+// Weapon Tags
+TAG_PPE_FST = "Knuckle";
 TAG_PPE_CS = "Chainsaw";
-TAG_PPE_SG = "Shotgun";
+TAG_PPE_PS1 = "Pistol"; TAG_PPE_PS2 = "Repeater Pistol"; TAG_PPE_PS3 = "Magnum Pistol";
+TAG_PPE_SG1 = "Shotgun"; TAG_PPE_SG2 = "Shotgun"; TAG_PPE_SG3 = "Shotgun";
 TAG_PPE_SSG = "Super Shotgun";
 TAG_PPE_MG = "Machinegun";
 TAG_PPE_CG = "Chaingun";
-TAG_PPE_ETF = "ETF Rifle";
-TAG_PPE_HG = "Hand Grenade";
-TAG_PPE_HGT = "Tesla Mine";
 TAG_PPE_GL = "Grenade Launcher";
 TAG_PPE_RL = "Rocket Launcher";
-TAG_PPE_PXL = "Proximity Launcher";
-TAG_PPE_RIP = "Ion Ripper";
-TAG_PPE_HYB = "Hyperblaster";
-TAG_PPE_PB = "Plasma Beam";
+TAG_PPE_PG = "Plasma Rifle";
 TAG_PPE_RG = "Railgun";
-TAG_PPE_PHX = "Phalanx Particle Cannon";
-TAG_PPE_BFG = "BFG10k";
-TAG_PPE_TRP = "Trap";
+TAG_PPE_BFG = "BFG 9000";
+
+// Weapon Elemental Tags
+TAG_PPE_PS_Fire = "Incendiary"; TAG_PPE_PS_Ice = "Cryo"; TAG_PPE_PS_Elec = "Tazer"; TAG_PPE_PS_Pois = "Poison";
+TAG_PPE_SG_Fire = "Incendiary"; TAG_PPE_SG_Ice = "Cryo"; TAG_PPE_SG_Elec = "Tazer"; TAG_PPE_SG_Pois = "Poison";
+TAG_PPE_SSG_Fire = "Incendiary"; TAG_PPE_SSG_Ice = "Cryo"; TAG_PPE_SSG_Elec = "Tazer"; TAG_PPE_SSG_Pois = "Poison";
+TAG_PPE_MG_Fire = "Incendiary"; TAG_PPE_MG_Ice = "Cryo"; TAG_PPE_MG_Elec = "Pulse"; TAG_PPE_MG_Pois = "Poison";
+TAG_PPE_CG_Fire = "Incendiary"; TAG_PPE_CG_Ice = "Cryo"; TAG_PPE_CG_Elec = "Pulse"; TAG_PPE_CG_Pois = "Poison";
+TAG_PPE_RL_Fire = "Napalm"; TAG_PPE_RL_Ice = "Cryo"; TAG_PPE_RL_Elec = "EMP"; TAG_PPE_RL_Pois = "Chemical";
+TAG_PPE_GL_Fire = "Napalm"; TAG_PPE_GL_Ice = "Cryo"; TAG_PPE_GL_Elec = "EMP"; TAG_PPE_GL_Pois = "Chemical";
+TAG_PPE_PG_Fire = "Hot"; TAG_PPE_PG_Ice = "Cold"; TAG_PPE_PG_Elec = "Electro"; TAG_PPE_PG_Pois = "Bio";
+TAG_PPE_BFG_Fire = "Solar"; TAG_PPE_BFG_Ice = "Cryo"; TAG_PPE_BFG_Elec = "Shock"; TAG_PPE_BFG_Pois = "Bio";
+
+// Weapon Affixes
+TAG_PPE_PFX_QUAL = "Quality"; TAG_PPE_PFX_BROK = "Broken";
+TAG_PPE_SFX_LEECH = "of Leeching"; TAG_PPE_SFX_CRIT = "of the Sniper";
 
 // Obituary strings
 OB_MPAX = "%o was ax-murdered by %k.";

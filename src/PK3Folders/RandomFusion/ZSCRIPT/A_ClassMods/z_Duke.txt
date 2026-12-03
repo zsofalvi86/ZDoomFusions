@@ -45,6 +45,13 @@ Class PPE_DukeClassMod : PPE_ClassBase
 		}
 	}
 	
+	override void Travelled()
+	{
+		lastquotetime = level.time;
+		lastkilltime = level.time;
+		super.Travelled();
+	}
+	
 	States
 	{
 	Spawn:

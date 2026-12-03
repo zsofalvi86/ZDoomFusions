@@ -1,0 +1,31 @@
+Class PPE_Monster : Inventory
+{
+	int curLevel; bool applied;
+	double healthscale; double damagescale;
+	int leveledHealth;
+	
+	void Apply(int level)
+	{
+		if (applied) return;
+		applied = true;
+		curLevel = level;
+		healthscale = 0.9 + 0.1 * level;
+		damagescale = 0.9 + 0.1 * level;
+		
+		leveledhealth = owner.GetSpawnHealth() * healthscale;
+		owner.Health = leveledhealth;
+	}
+	
+	Override void ModifyDamage(int damage, Name damageType, out int newdamage, bool passive, Actor inflictor, Actor source, int flags)
+	{
+		if (owner && !passive)//passive = taking dmg
+		{
+			newdamage = damage*damagescale;
+		}
+	}
+
+	Default
+	{
+
+	}
+}

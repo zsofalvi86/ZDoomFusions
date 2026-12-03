@@ -1,4 +1,7 @@
 GameInfo
 {
-   PlayerClasses = "PPE_Q2Player"
+	PlayerClasses = "PPE_RpgPlayerBase"
+	AddEventHandlers = "PPE_LevelEventHandler"
+	StatusBarClass = "PPE_HUD"
+	AltHUDClass = "PPE_AltHUD"
 }
