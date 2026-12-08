@@ -1,0 +1,118 @@
+class PPE_CVarSerialize : Thinker
+{	
+	CVar SerChar;
+	
+	void Init(PlayerInfo player)
+	{
+		SerChar = CVar.GetCvar('SerChar', player);
+		
+	}
+
+    uint ReadUInt(CVar cvarn, int offset)
+	{
+		//uint ret = 0; let chs = cvarn.GetString();
+		//for (let i = offset; i < min(2 ,chs.Length()); i++) { ret += chs.ByteAt(i);}
+		//return ret;
+		uint result = 0; 
+		let chs = cvarn.GetString();
+		for (int i = 0; i < 4; i++)
+		{
+			//result |= (int(outBytes[i]) & 0xFF) << (i * 8);
+			result |= (int(chs.ByteAt(offset+i)) & 0xFF) << (i * 8);
+		}
+		console.printf("rev: "..result);
+		return result;
+	}
+	
+	string WriteUInt(uint number)
+	{
+		string ret = "";
+		ret.AppendCharacter(number);
+		console.printf(ret);
+		int c1; int c2;
+		[c1,c2] = ret.GetNextCodePoint(0);
+		console.printf(ret.ByteAt(0).."+"..ret.ByteAt(1).." = "..c1.."+"..c2);
+		
+		uint val = 9999999999999999;
+		console.printf("in: "..val);
+		Array<uint8> outBytes;
+		for (int i = 0; i < 4; i++)
+		{
+			// Use >>> (unsigned right shift) so high bits don't sign-extend
+			uint b = (val >>> (i * 8)) & 0xFF;
+			outBytes.Push(b);
+			console.printf("B"..i.." :"..b);
+		}
+		
+		uint result = 0;
+		for (int i = 0; i < 4; i++)
+		{
+			result |= (uint(outBytes[i]) & 0xFF) << (i * 8);
+		}
+		console.printf("rev: "..result);
+		
+		return ret;
+	}
+	
+	string WriteInt(int number)
+	{
+		//Array<uint8> outBytes;
+		string ret = "";
+		for (int i = 0; i < 2; i++)
+		{
+			// Use >>> (unsigned right shift) so high bits don't sign-extend
+			uint b = (number >>> (i * 8)) & 0xFF;
+			//outBytes.Push(b);
+			ret.AppendCharacter(b);
+			console.printf("B"..i.." :"..b);
+		}
+		return ret;
+	}
+	
+	int ReadInt(CVar cvarn, int offset)
+	{
+		int result = 0; 
+		let chs = cvarn.GetString();
+		for (int i = 0; i < 2; i++)
+		{
+			//result |= (int(outBytes[i]) & 0xFF) << (i * 8);
+			result |= (int(chs.ByteAt(offset+i)) & 0xFF) << (i * 8);
+		}
+		console.printf("rev: "..result);
+		return result;
+	}
+	
+	string DoubleIntToBytes(double val)//, out Array<uint8> outBytes)
+	{
+		//outBytes.Clear();
+		string ret = "";
+		
+		// Split the 53-bit integer into two 32-bit chunks (4,294,967,296 = 2^32)
+		uint hi = uint(floor(val / 4294967296.0));
+		uint lo = uint(val - (double(hi) * 4294967296.0));
+
+		// Pack as 8 bytes (Little-Endian)
+		for (int i = 0; i < 4; i++) ret.AppendCharacter((lo >>> (i * 8)) & 0xFF); //outBytes.Push((lo >>> (i * 8)) & 0xFF);
+		for (int i = 0; i < 4; i++) ret.AppendCharacter((hi >>> (i * 8)) & 0xFF); //outBytes.Push((hi >>> (i * 8)) & 0xFF);
+		return ret;
+	}
+
+	double BytesToDoubleInt(CVar cvarn, int offset)//Array<uint8> inBytes)
+	{
+		uint lo = 0;
+		uint hi = 0;
+		let chs = cvarn.GetString();
+		//int count = min(inBytes.Size(), 8);
+		int count = min(min(chs.Length()-offset,0),8);
+
+		for (int i = 0; i < min(count, 4); i++)
+			lo |= (uint(chs.ByteAt(offset+i)) & 0xFF) << (i * 8);
+			//lo |= (uint(inBytes[i]) & 0xFF) << (i * 8);
+
+		for (int i = 4; i < count; i++)
+			hi |= (uint(chs.ByteAt(offset+i)) & 0xFF) << ((i - 4) * 8);
+			//hi |= (uint(inBytes[i]) & 0xFF) << ((i - 4) * 8);
+
+		return (double(hi) * 4294967296.0) + double(lo);
+	}
+}

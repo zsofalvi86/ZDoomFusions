@@ -1,0 +1,61 @@
+Class PPE_SlowExplosiveMissileBase : PPE_SlowMissileBase
+{	
+	Mixin PPE_PlayerExplosiveMissile;
+	States
+	{
+	Spawn:
+		TNT1 A 1;
+		Loop;
+	Death:
+		TNT1 A 1;
+		Stop;
+	}
+
+	Default
+	{
+		Radius 11;
+		Height 8;
+		Speed 20;
+		DamageFunction GetDamage();
+		Projectile;
+		+BLOODSPLATTER;
+	}
+}
+
+Class PPE_FastExplosiveProjectileBase : PPE_FastProjectileBase
+{
+	Mixin PPE_PlayerExplosiveMissile;
+}
+
+Mixin Class PPE_PlayerExplosiveMissile// : PPE_PlayerMissile // technicall WILL inherit because the missiles themselves inherit 
+{	
+	PPE_ExplosiveMissileWeaponBase firingWeaponExp;
+	
+	Override void PostBeginPlay()
+	{
+		firingWeaponExp = PPE_ExplosiveMissileWeaponBase(self.target.player.ReadyWeapon); // yeah, this SHOULD die horribly if not fired by a player
+		DamageType = firingWeaponExp.GetDamageType();
+		console.printf(firingWeaponExp.."");
+	}
+	
+	Override int DoSpecialDamage(Actor target, int damage, name damagetype)
+	{
+		if ((pos.z - target.pos.z) >= (target.height - 18))
+		{
+			return Super.DoSpecialDamage(target, damage * firingWeaponExp.critDmg, damagetype);
+		}
+		return Super.DoSpecialDamage(target, damage, damagetype);
+	}
+	
+	Override int GetDamage()
+	{
+		return firingWeaponExp.Dmg();
+	}
+
+	Action void A_ExplodeRpg()
+	{
+		let edmg = invoker.firingWeaponExp.ExplosiveDmg();
+		let eradius = invoker.firingWeaponExp.explosionRadius;
+		A_Explode(edmg,eradius,1,0,0,0,0,"None",invoker.DamageType);
+	}
+}

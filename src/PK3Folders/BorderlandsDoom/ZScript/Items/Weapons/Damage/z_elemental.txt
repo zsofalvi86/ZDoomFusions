@@ -1,0 +1,44 @@
+Mixin Class PPE_Elemental
+{
+	int element;
+	string elementalTag;
+	
+	void DetermineElement(int kineticWeight, int fireWeight, int iceWeight, int electroWeight, int poisonWeight)
+	{
+		Array<int> eWgt; 
+		eWgt.Push(kineticWeight); eWgt.Push(fireWeight); eWgt.Push(iceWeight); 
+		eWgt.Push(electroWeight); eWgt.Push(poisonWeight);
+		element = PPE_Chance.WeightedChance(eWgt);
+		
+		DamageType = "Normal";
+		if (IsFire()) {elementalTag = "Fire"; DamageType = "Fire";}
+		else if (IsIce()) {elementalTag = "Ice"; DamageType = "Ice";}
+		else if (IsElectro()) {elementalTag = "Elec"; DamageType = "Electric";}
+		else if (IsPoison()) {elementalTag = "Pois"; DamageType = "Poison";}
+		else elementalTag = "";
+	}
+	
+	bool IsKinetic() {return element == 0;}
+	bool IsFire() {return element == 1;}
+	bool IsIce() {return element == 2;}
+	bool IsElectro() {return element == 3;}
+	bool IsPoison() {return element == 4;}
+	
+	string GetDamageType()
+	{
+		if (element == 1) return "Fire";
+		if (element == 2) return "Ice";
+		if (element == 3) return "Electric";
+		if (element == 4) return "Poison";
+		return "Normal";
+	}
+	
+	string GetBulletPuffType()
+	{
+		if (element == 1) return "PPE_BulletPuffFire";
+		if (element == 2) return "PPE_BulletPuffIce";
+		if (element == 3) return "PPE_BulletPuffElectric";
+		if (element == 4) return "PPE_BulletPuffPoison";
+		return "PPE_BulletPuffKinetic";
+	}
+}

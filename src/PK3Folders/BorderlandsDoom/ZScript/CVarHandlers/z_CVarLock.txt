@@ -1,0 +1,7 @@
+//class PPE_CVarLock : CustomStringCVar
+//{
+//   override double ModifyValue(Name CVarName, string val)
+//    {
+//        return val;
+//    }
+//}

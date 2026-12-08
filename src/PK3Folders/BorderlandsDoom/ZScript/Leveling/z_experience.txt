@@ -1,0 +1,77 @@
+Class PPE_Experience : Object play
+{
+	static void LevelMonster(Actor monster, int worldlevel, int spawncount)
+	{
+		let plevelspread = int((log10(2*spawncount)));
+		let nlevelspread = int(-0.5*(log10(spawncount)));
+		let mlevel = worldlevel + random(nlevelspread,plevelspread);
+		if (mlevel <= 0) mlevel = 1;
+		let levelItem = PPE_Monster(monster.GiveInventoryType("PPE_Monster"));
+		levelItem.Apply(mlevel);
+	}
+	
+	static void MonsterKilled(Actor monster, int worldlevel)
+	{
+		let mLevel = worldlevel; //use as fallback
+		let mLevelInv = PPE_Monster(monster.FindInventory("PPE_Monster"));
+		if (mLevelInv) mLevel = mLevelInv.curLevel;
+		let xpGiven = GetXpForKill(monster);
+		
+		PPE_RpgPlayerBase pl;
+		ThinkerIterator	playerFinder = ThinkerIterator.Create("PPE_RpgPlayerBase");
+		Array<PPE_RpgPlayerBase> playerList;
+		while (pl = PPE_RpgPlayerBase(playerFinder.Next())) { playerList.Push(pl); }
+			
+		let playerAmount = playerList.Size();
+		let xpPerPlayer = int((xpGiven * 1.0) / playerAmount);
+		for (int i = 0; i < playerAmount; i++)
+		{
+			let ppl = playerList[i];
+			if (ppl && ppl.character)
+			{
+				let pLevel = ppl.character.curLevel;
+				let xpToPlayer = ModifyXpForLevel(ppl.character.curLevel,mLevel,xpPerPlayer);
+				
+				ppl.character.AddExperience(xpToPlayer);
+				
+				Vector3 ppos = monster.Vec3Offset(0, 0, 24);
+				PPE_FloatingTextAnchor.SpawnText(ppos,ppl,xpToPlayer.." xp","AllGold");
+			}
+		}
+	}
+	
+	static int GetXpForKill(Actor thing)
+	{
+		if (thing.Player) return 500;
+		if (thing.bFriendly) return 0;
+		let spawnhealth = thing.GetSpawnHealth();
+		let bonuses = 0;
+		if (spawnhealth <= 500) return spawnhealth + bonuses;
+		else return 500 + int(log10(spawnhealth)*100) + bonuses;
+	}
+	
+	static int ModifyXpForLevel(int pLevel, int mLevel, int xp)
+	{
+		if (pLevel >= mLevel) return max(1, int(xp * ((mLevel * 1.0) / pLevel)));
+		if (pLevel == mLevel-1 || pLevel == mLevel-5) return int(xp * 1.1);
+		if (pLevel == mLevel-2 || pLevel == mLevel-4) return int(xp * 1.175);
+		if (pLevel == mLevel-3) return int(xp * 1.25);
+		return int(xp * (((pLevel - 6) * 1.0) / mLevel));
+	}
+	
+	static int LevelFormula(int amount)
+	{
+		int flatComponent = 1000;
+		double exponentComponent = 0.25;
+		return int(amount * (flatComponent + flatComponent * ((amount-1) * exponentComponent)));
+	}
+	
+	static void SecretRevealed(PPE_RpgPlayerBase player, int worldlevel)
+	{
+		let xpGiven = 50 + worldlevel * 50;
+		player.character.AddExperience(xpGiven);
+		Vector2 ofs = player.RotateVector((72, 0), player.angle); 
+		Vector3 ppos = player.Vec3Offset(ofs.x, ofs.y, 40);
+		PPE_FloatingTextAnchor.SpawnText(ppos,player,xpGiven.." xp","AllGold");
+	}
+}

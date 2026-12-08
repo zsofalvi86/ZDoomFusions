@@ -1,0 +1,234 @@
+Class PPE_BulletPuffBase : Actor
+{
+	Default
+	{
+		+NOBLOCKMAP
+		+NOGRAVITY
+		+ALLOWPARTICLES
+		+RANDOMIZE
+		+ZDOOMTRANS
+		+PUFFGETSOWNER
+		+PUFFONACTORS
+		RenderStyle "Translucent";
+		Alpha 0.75;
+		VSpeed 0;
+		Mass 5;
+	}
+	
+	Override int DoSpecialDamage(Actor target, int damage, name damagetype)
+	{
+		let firingWeapon = PPE_WeaponBase(self.target.player.ReadyWeapon); // yeah, this SHOULD die horribly if not fired by a player
+		//DamageType = firingWeapon.GetDamageType(); // doesn't work
+		
+		if ((pos.z - target.pos.z) >= (target.height - 18))
+		{
+			console.printf("crit");
+			return Super.DoSpecialDamage(target, firingWeapon.Dmg() * firingWeapon.critDmg, damagetype);
+		}
+		console.printf("not crit");
+		return Super.DoSpecialDamage(target, firingWeapon.Dmg(), damagetype);
+	}
+	
+	Action void A_Ric()
+	{
+		if (random(0,256) < 96) return;
+		
+		A_PlaySound("weapons/ric",2);
+		A_ChangeVelocity(frandom(1,7),frandom(-7,7),frandom(-7,7),CVF_RELATIVE);
+	}
+	
+	States
+	{
+	XDeath:
+		TNT1 A 0;
+		TNT1 A 0 {bAllowParticles = false;}
+		TNT1 A 0 A_Jump(256,"Spawn.Hit");
+	Spawn.Hit:
+		TNT1 A 1;
+		Stop;
+	}
+}
+
+Class PPE_RailPuffBase : PPE_BulletPuffBase
+{
+	Default
+	{
+		+ALWAYSPUFF
+	}
+}
+
+Class PPE_BulletPuffKinetic : PPE_BulletPuffBase
+{
+	Default 
+	{
+		DamageType "Kinetic";
+	}
+	
+	States
+	{
+	Spawn:
+		TNT1 A 0;
+		TNT1 A 0 A_SpawnItem("PPE_PuffSmokeKinetic");
+		TNT1 A 0 A_Ric();
+		KPUF A 3 Bright;
+		KPUF B 3 Bright;
+		KPUF CD 3 Bright;
+		Stop;
+	}
+}
+
+Class PPE_BulletPuffFire : PPE_BulletPuffBase
+{
+	Default 
+	{
+		DamageType "Fire";
+	}
+	
+	States
+	{
+	Spawn:
+		TNT1 A 0;
+		TNT1 A 0 A_SpawnItem("PPE_PuffSmokeFire");
+		TNT1 A 0 A_Ric();
+		FPUF A 3 Bright;
+		FPUF B 3 Bright;
+		FPUF CD 3 Bright;
+		Stop;
+	Spawn.Hit:
+		TNT1 A 0 A_SpawnItem("PPE_PuffSmokeFire");
+		TNT1 A 1;
+		Stop;
+	}
+}
+
+Class PPE_BulletPuffIce : PPE_BulletPuffBase
+{
+	Default 
+	{
+		DamageType "Ice";
+		+ICESHATTER
+	}
+
+	States
+	{
+	Spawn:
+		TNT1 A 0;
+		TNT1 A 0 A_SpawnItem("PPE_PuffSmokeIce");
+		TNT1 A 0 A_Ric();
+		IPUF A 3 Bright;
+		IPUF B 3 Bright;
+		IPUF CD 3 Bright;
+		Stop;
+	Spawn.Hit:
+		TNT1 A 0 A_SpawnItem("PPE_PuffSmokeIce");
+		TNT1 A 1;
+		Stop;
+	}
+}
+
+Class PPE_BulletPuffElectric : PPE_BulletPuffBase
+{
+	Default 
+	{
+		DamageType "Electric";
+	}
+	
+	States
+	{
+	Spawn:
+		TNT1 A 0;
+		TNT1 A 0 A_SpawnItem("PPE_PuffSmokeElectric");
+		TNT1 A 0 A_Ric();
+		EPUF A 3 Bright;
+		EPUF B 3 Bright;
+		EPUF CD 3 Bright;
+		Stop;
+	Spawn.Hit:
+		TNT1 A 0 A_SpawnItem("PPE_PuffSmokeElectric");
+		TNT1 A 1;
+		Stop;
+	}
+}
+
+Class PPE_BulletPuffPoison : PPE_BulletPuffBase
+{
+	Default 
+	{
+		DamageType "Poison";
+	}
+
+	States
+	{
+	Spawn:
+		TNT1 A 0;
+		TNT1 A 0 A_SpawnItem("PPE_PuffSmokePoison");
+		TNT1 A 0 A_Ric();
+		GPUF A 3 Bright;
+		GPUF B 3 Bright;
+		GPUF CD 3 Bright;
+		Stop;
+	Spawn.Hit:
+		TNT1 A 0 A_SpawnItem("PPE_PuffSmokePoison");
+		TNT1 A 1;
+		Stop;
+	}
+}
+
+Class PPE_PuffSmokeBase : Actor
+{
+	Default
+	{
+	+NOBLOCKMAP
+	+NOGRAVITY
+	+RANDOMIZE
+	RenderStyle 'Translucent';
+	Alpha 0.6;
+	Mass 5;
+	}
+}
+	
+Class PPE_PuffSmokeKinetic : PPE_PuffSmokeBase
+{
+	States
+	{
+	Spawn:
+    	KSMK ABCDEFGH 2; Stop;
+	}
+}
+
+Class PPE_PuffSmokeFire : PPE_PuffSmokeBase
+{
+	States
+	{
+	Spawn:
+    	FSMK ABCDEFGH 2; Stop;
+	}
+}
+
+Class PPE_PuffSmokeIce : PPE_PuffSmokeBase
+{
+	States
+	{
+	Spawn:
+    	ISMK ABCDEFGH 2; Stop;
+	}
+}
+
+Class PPE_PuffSmokeElectric : PPE_PuffSmokeBase
+{
+	States
+	{
+	Spawn:
+    	ESMK ABCDEFGH 2; Stop;
+	}
+}
+
+Class PPE_PuffSmokePoison : PPE_PuffSmokeBase
+{
+	States
+	{
+	Spawn:
+    	GSMK ABCDEFGH 2; Stop;
+	}
+}
+

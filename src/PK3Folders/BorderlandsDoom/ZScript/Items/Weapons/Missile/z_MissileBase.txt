@@ -1,0 +1,55 @@
+Class PPE_SlowMissileBase : Actor
+{	
+	Mixin PPE_PlayerMissile;
+	States
+	{
+	Spawn:
+		TNT1 A 1;
+		Loop;
+	Death:
+		TNT1 A 1;
+		Stop;
+	}
+
+	Default
+	{
+		Radius 11;
+		Height 8;
+		Speed 20;
+		DamageFunction GetDamage();
+		Projectile;
+		+BLOODSPLATTER;
+	}
+}
+
+Class PPE_FastProjectileBase : FastProjectile
+{
+	Mixin PPE_PlayerMissile;
+}
+
+Mixin Class PPE_PlayerMissile
+{
+	PPE_WeaponBase firingWeapon;
+	
+	Override void PostBeginPlay()
+	{
+		firingWeapon = PPE_WeaponBase(self.target.player.ReadyWeapon); // yeah, this SHOULD die horribly if not fired by a player
+		DamageType = firingWeapon.GetDamageType();
+	}
+	
+	Override int DoSpecialDamage(Actor target, int damage, name damagetype)
+	{
+		if ((pos.z - target.pos.z) >= (target.height - 18))
+		{
+			console.printf("crit");
+			return Super.DoSpecialDamage(target, damage * firingWeapon.critDmg, damagetype);
+		}
+		console.printf("not crit");
+		return Super.DoSpecialDamage(target, damage, damagetype);
+	}
+	
+	virtual int GetDamage()
+	{
+		return firingWeapon.Dmg();
+	}
+}

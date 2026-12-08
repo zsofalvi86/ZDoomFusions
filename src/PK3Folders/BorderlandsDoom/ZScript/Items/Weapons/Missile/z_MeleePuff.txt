@@ -1,0 +1,73 @@
+Class PPE_MeleePuffBase : Actor
+{	
+	Default
+	{
+		+NOBLOCKMAP
+		+NOGRAVITY
+		+ALLOWPARTICLES
+		+RANDOMIZE
+		+ZDOOMTRANS
+		+PUFFGETSOWNER
+		RenderStyle "Translucent";
+		Alpha 0.75;
+		VSpeed 0;
+		Mass 5;
+	}
+}
+
+Class PPE_MeleePuffFist : PPE_MeleePuffBase
+{
+	Default 
+	{
+		DamageType "Kinetic";
+		SeeSound "weapons/fist/flesh";
+		AttackSound "weapons/fist/hit";
+	}
+	
+	States
+	{
+	Spawn:
+		TNT1 A 0;
+		TNT1 A 0 A_SpawnItem("PPE_PuffSmokeKinetic");
+		Stop;
+	}
+}
+
+Class PPE_MeleePuffFistBerserk : PPE_MeleePuffBase
+{
+	Default 
+	{
+		DamageType "Kinetic";
+		SeeSound "weapons/fist/flesh";
+		AttackSound "weapons/fist/hit";
+	}
+	
+	States
+	{
+	Spawn:
+		TNT1 A 0;
+		TNT1 A 0 A_SpawnItem("PPE_PuffSmokeKinetic");
+		Stop;
+	}
+}
+
+Class PPE_MeleePuffChainsaw : PPE_MeleePuffBase
+{
+	Default 
+	{
+		+EXTREMEDEATH;
+		DamageType "Kinetic";
+	}
+	
+	States
+	{
+	Spawn:
+		TNT1 A 0;
+		TNT1 A 0 A_SpawnItem("PPE_PuffSmokeKinetic");
+		KPUF A 3 Bright;
+		KPUF B 3 Bright;
+		KPUF CD 3 Bright;
+		Stop;
+	}
+}
+

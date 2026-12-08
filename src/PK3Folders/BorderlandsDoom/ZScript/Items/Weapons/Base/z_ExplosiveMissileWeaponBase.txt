@@ -1,0 +1,21 @@
+Class PPE_ExplosiveMissileWeaponBase : PPE_WeaponBase abstract
+{
+	int explosiveDamageMin;
+	int explosiveDamageMax;
+	int explosionRadius;
+	
+	int ExplosiveDmg()
+	{
+		return DmgCalc(random(explosiveDamageMin,explosiveDamageMax), ownerCharacter);
+	}
+	
+	override string GetMinDamageDisplay(PPE_Character viewer)
+	{
+		return DmgCalc(dmgMin+explosiveDamageMin,viewer).."";
+	}
+	
+	override string GetMaxDamageDisplay(PPE_Character viewer)
+	{
+		return DmgCalc(dmgMax+explosiveDamageMax,viewer).."";
+	}
+}

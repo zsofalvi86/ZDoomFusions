@@ -1,0 +1,58 @@
+Mixin Class PPE_PlayerInventory
+{	
+	PPE_WeaponBase[10] slots;
+	
+	override Weapon PickWeapon(int slot, bool checkammo)
+	{
+		if (slots[slot] && (!checkammo || slots[slot].CheckAmmo(Weapon.EitherFire, false))) return slots[slot];
+		return player.ReadyWeapon;
+	}
+	
+	override Weapon PickNextWeapon()
+	{
+		Weapon wpn = player.ReadyWeapon;
+		let cslot = GetWeaponSlot(PPE_WeaponBase(wpn));
+		for (let i = 1; i < 10; i++) { wpn = PickWeapon((cslot + i) % 10, true); if (wpn != player.ReadyWeapon) return wpn;}
+		return player.ReadyWeapon;
+	}
+	
+	override Weapon PickPrevWeapon()
+	{
+		Weapon wpn = player.ReadyWeapon;
+		let cslot = GetWeaponSlot(PPE_WeaponBase(wpn));
+		for (let i = 9; i >= 0; i--) { wpn = PickWeapon((cslot + i) % 10, true); if (wpn != player.ReadyWeapon) return wpn;}
+		return player.ReadyWeapon;
+	}
+	
+	int GetFirstFreeSlot()
+	{
+		for (let i = 1; i < 10; i++) { if (!slots[i]) return i;}
+		if (!slots[0]) return 0;
+		return -1;
+	}
+	
+	int GetWeaponSlot(PPE_WeaponBase wb)
+	{
+		for (let i = 0; i < 10; i++) { if (slots[i] == wb) return i;}
+		return -1;
+	}
+	
+	override void AddInventory(Inventory item)
+	{
+		let wb = PPE_WeaponBase(item); let slot = GetFirstFreeSlot(); if (slot != -1 && wb) {slots[slot] = wb;}
+		super.AddInventory(item);
+	}
+	
+	override void RemoveInventory(Inventory item)
+	{
+		let wb = PPE_WeaponBase(item); let slot = GetWeaponSlot(wb); if (slot != -1 && wb) {slots[GetWeaponSlot(wb)] = null;}
+		super.RemoveInventory(item);
+	}
+	
+	bool CanAddInventory(Inventory item)
+	{
+		let wpn = PPE_WeaponBase(item);
+		if (wpn) return GetFirstFreeSlot() != -1;
+		return true;
+	}
+}

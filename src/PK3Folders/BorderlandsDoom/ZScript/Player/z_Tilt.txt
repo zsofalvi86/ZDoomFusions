@@ -1,0 +1,23 @@
+Mixin Class PPE_Tilt
+{
+	double tilt; double desiredTilt; double dmgTilt; double bobtilt;
+	const maxtilt = 1.5;
+	
+	void SetTilt()
+	{
+		int insm = GetPlayerInput(MODINPUT_SIDEMOVE);
+		bool left = insm < -1000;
+		bool right = insm > 1000;
+	
+		if (left && !right) {desiredTilt = -maxtilt;}
+		else if (right && !left) {desiredTilt = maxtilt;}
+		else {desiredTilt = 0;}
+		if(tilt < desiredTilt) {tilt += 0.45;}
+		if(tilt > desiredTilt) {tilt -= 0.45;}
+
+		A_SetRoll(tilt - dmgTilt);
+		
+		dmgTilt -= 0.45;
+		if(dmgTilt<0) { dmgTilt = 0; }
+	}
+}

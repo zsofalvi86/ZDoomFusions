@@ -1,0 +1,4 @@
+Class PPE_MissileWeaponBase : PPE_WeaponBase abstract
+{
+
+}
