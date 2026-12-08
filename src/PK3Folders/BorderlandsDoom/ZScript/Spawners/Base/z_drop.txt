@@ -48,6 +48,7 @@ Mixin Class PPE_Drops // host class needs to be abstract!
 		drops.Push(dropgroup[choice]);
 		altgroup = false;
 		dropGroup.Clear();
+		weights.Clear();
 	}
 	
 	class<Inventory>, int GetNextSpawn()

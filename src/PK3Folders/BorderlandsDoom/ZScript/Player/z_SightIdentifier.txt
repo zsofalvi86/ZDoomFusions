@@ -14,7 +14,7 @@ Mixin Class PPE_SightIdentifier
 			let mlevel = PPE_Monster(inSight.FindInventory("PPE_Monster"));
 			if (mlevel && inSight.health > 0) {A_Print(inSight.GetTag().." (Level "..mlevel.curlevel..")"); return;}
 			let weapon = PPE_WeaponBase(inSight);
-			if (weapon) {A_Print(weapon.WeaponFullName().." (Level "..weapon.curlevel..")\nDamage: "..weapon.GetDamageDisplay(character)); return;}
+			if (weapon) {A_Print(weapon.GetTag().." (Level "..weapon.curlevel..")\nDamage: "..weapon.GetDamageDisplay(character)); return;}
 			//else{A_Print(inSight.GetTag());}
 		}
 	}

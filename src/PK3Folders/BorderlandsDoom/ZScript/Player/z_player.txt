@@ -1,11 +1,11 @@
 Class PPE_RpgPlayerBase : DoomPlayer
 {
-	mixin PPE_LongPresser; mixin PPE_SightIdentifier;
+	mixin PPE_LongPresser; mixin PPE_SightIdentifier; mixin PPE_Tilt;
+	mixin PPE_PlayerInventory;
+	PPE_CVarSerialize cvarserialize;
 	PPE_Character character;
 	PPE_Global globals;
 	int tic;
-	double tilt; double desiredTilt; double dmgTilt; double bobtilt;
-	const maxtilt = 1.5;
 	
 	
 	Override void PostBeginPlay()
@@ -13,7 +13,11 @@ Class PPE_RpgPlayerBase : DoomPlayer
 		Super.PostBeginPlay();
 		if (!player || !player.mo || player.mo != self){return;}
 		
+		cvarserialize = new("PPE_CVarSerialize");
+		cvarserialize.Init(player);
+		
 		character = PPE_Character(GiveInventoryType("PPE_Character"));
+		character.Deserialize(cvarserialize);
 		let kn = PPE_WeaponBase(GiveInventoryType("PPE_Knuckle"));
 		kn.Init(1);
 		let ps = PPE_WeaponBase(GiveInventoryType("PPE_Pistol"));
@@ -39,32 +43,16 @@ Class PPE_RpgPlayerBase : DoomPlayer
 		else {tic--;}
 	}
 	
-	void SetTilt()
-	{
-		int insm = GetPlayerInput(MODINPUT_SIDEMOVE);
-		bool left = insm < -1000;
-		bool right = insm > 1000;
-	
-		if (left && !right) {desiredTilt = -maxtilt;}
-		else if (right && !left) {desiredTilt = maxtilt;}
-		else {desiredTilt = 0;}
-		if(tilt < desiredTilt) {tilt += 0.45;}
-		if(tilt > desiredTilt) {tilt -= 0.45;}
-
-		A_SetRoll(tilt - dmgTilt);
-		
-		dmgTilt -= 0.45;
-		if(dmgTilt<0) { dmgTilt = 0; }
-	}
-	
 	Override bool OnGiveSecret(bool printmsg, bool playsound)
 	{
 		let ret = Super.OnGiveSecret(printmsg, playsound);
-		let xpGiven = 50 + globals.worldlevel * 50;
-		if (ret) character.AddExperience(xpGiven);
-		Vector2 ofs = RotateVector((72, 0), self.angle); 
-		Vector3 ppos = Vec3Offset(ofs.x, ofs.y, 40);
-		PPE_FloatingTextAnchor.SpawnText(ppos,self,xpGiven.." xp","AllGold");
+		if (ret) PPE_Experience.SecretRevealed(self,globals.worldlevel);
+		
+		//let xpGiven = 50 + globals.worldlevel * 50;
+		//if (ret) character.AddExperience(xpGiven);
+		//Vector2 ofs = RotateVector((72, 0), self.angle); 
+		//Vector3 ppos = Vec3Offset(ofs.x, ofs.y, 40);
+		//PPE_FloatingTextAnchor.SpawnText(ppos,self,xpGiven.." xp","AllGold");
 		return ret;
 	}
 	

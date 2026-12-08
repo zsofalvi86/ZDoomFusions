@@ -6,16 +6,12 @@ Class PPE_ShellWeaponBase : PPE_BulletWeaponBase abstract
 	
 	Action void A_FireShotgunRpg()
 	{
+		let puff = invoker.GetBulletPuffType();
 		for (let i = 0;i<invoker.noPellets;i++)
 		{
 			let damage = invoker.Dmg();
 			let flags = FBF_NORANDOM;
 			if (i == 0) flags = FBF_NORANDOM | FBF_USEAMMO;
-			let puff = "PPE_BulletPuffKinetic";
-			if (invoker.element == 1) puff = "PPE_BulletPuffFire";
-			if (invoker.element == 2) puff = "PPE_BulletPuffIce";
-			if (invoker.element == 3) puff = "PPE_BulletPuffElectric";
-			if (invoker.element == 4) puff = "PPE_BulletPuffPoison";
 			A_FireBullets(invoker.hSpread,invoker.vSpread,-1,damage,puff,flags);
 		}
 	}

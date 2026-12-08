@@ -9,11 +9,11 @@ Class PPE_KnuckleBase : PPE_MeleeWeaponBase abstract
 		let damage = invoker.Dmg();
 		if (invoker.owner.CheckInventory("PowerStrength",1))
 		{
-			A_FireBullets(0,0,1,damage*10,"PPE_DoomFistPuffBerserk",FBF_NORANDOM,64);
+			A_FireBullets(0,0,1,damage*10,"PPE_MeleePuffFistBerserk",FBF_NORANDOM,64);
 		}
 		else
 		{
-			A_FireBullets(0,0,1,damage,"PPE_DoomFistPuff",FBF_NORANDOM,64);
+			A_FireBullets(0,0,1,damage,"PPE_MeleePuffFist",FBF_NORANDOM,64);
 		}
 	}
 	

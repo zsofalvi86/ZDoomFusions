@@ -1,4 +1,4 @@
-Class PPE_ChainsawBase : PPE_BulletWeaponBase abstract
+Class PPE_ChainsawBase : PPE_MeleeWeaponBase abstract
 {
 	override void InitWeapon()
 	{
@@ -7,7 +7,7 @@ Class PPE_ChainsawBase : PPE_BulletWeaponBase abstract
 	Action void A_FireChainsawRpg()
 	{
 		let damage = invoker.Dmg();
-		A_FireBullets(0,0,1,damage,"PPE_ChainsawPuff",FBF_NORANDOM,96);
+		A_FireBullets(0,0,1,damage,"PPE_MeleePuffChainsaw",FBF_NORANDOM,96);
 	}
 	
 	Default

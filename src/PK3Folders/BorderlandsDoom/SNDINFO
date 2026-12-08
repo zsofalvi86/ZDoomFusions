@@ -2,7 +2,8 @@
 ric1	ric1
 ric2	ric2
 ric3	ric3
-$random weapons/ric { ric1 ric2 ric3 }
+ric4	ric4
+$random weapons/ric { ric1 ric2 ric3 ric4 }
 
 //Pickups
 items/q2ammo			am_pkup
@@ -24,7 +25,7 @@ weapons/pistol/pickup		dswepnup
 weapons/pistol/up			DSSKESWG
 weapons/fist/swing			DSSKESWG
 weapons/fist/hit			DSSKEPCH
-weapons/fist/flesh			dsppunch
+weapons/fist/flesh			dspunch
 //Pistol
 weapons/pistol/pickup		dswepnup
 weapons/pistol/up			dswepnup

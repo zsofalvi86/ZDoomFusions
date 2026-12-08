@@ -1,7 +1,10 @@
-Class PPE_RocketLauncherBase : PPE_BulletWeaponBase abstract
+Class PPE_RocketLauncherBase : PPE_ExplosiveMissileWeaponBase abstract
 {
 	override void InitWeapon()
 	{
+		dmgMin = 60; dmgMax = 120; critDmg = 1.25;
+		explosiveDamageMin = 120; explosiveDamageMax = 140; explosionRadius = 128;
+		
 		if (rarity > 4)
 		{
 			DetermineElement(50,25,25,25,25);

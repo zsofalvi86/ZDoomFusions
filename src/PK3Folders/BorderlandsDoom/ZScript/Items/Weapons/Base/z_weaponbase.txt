@@ -27,10 +27,10 @@ Class PPE_WeaponBase : PPE_WeaponBaseBase abstract
 		TNT1 A 0 {invoker.readyState = 0;}
 		TNT1 A 0 A_Jump(256,"Ready.Ready");
 		Stop;
-	Ready.Deselct:
+	Ready.Select: // overwrite if a custom select/deselect loop is needed
 		TNT1 A 0 A_Jump(256,"Ready.Ready");
 		Stop;
-	Ready.Select: // overwrite if a custom select/deselect loop is needed
+	Ready.Deselct:
 		TNT1 A 0 A_Jump(256,"Ready.Ready");
 		Stop;
 	}
@@ -95,6 +95,7 @@ Class PPE_WeaponBase : PPE_WeaponBaseBase abstract
 	{
 		critDmg = 1.25;
 		InitWeapon();
+		SetTag(WeaponFullName());
 	}
 	
 	abstract void InitWeapon();
@@ -125,31 +126,51 @@ Class PPE_WeaponBase : PPE_WeaponBaseBase abstract
 	{
 		if (!toucher || !toucher.player) {return Super.TryPickup(toucher);}
 			
-		let thisWeap = Weapon(toucher.FindInventory(self.GetClass(),false));
-		let thisSlotF = SlotFull(toucher, SlotNumber);
+		//let thisWeap = Weapon(toucher.FindInventory(self.GetClass(),false));
+		//let thisSlotF = SlotFull(toucher, SlotNumber);
 		
-		if (thisSlotF || thisWeap)
-		{
-			return false;
-		}
+		//if (thisSlotF || thisWeap)
+		//{
+		//	return false;
+		//}
 		return Super.TryPickup(toucher);
+	}
+	
+	Override void Touch (Actor toucher) // most of this code is stripped down to minimum needed from the original
+	{
+		let player = PPE_RpgPlayerBase(toucher);
+		if (!player) return;
+		
+		// If a voodoo doll touches something, pretend the real player touched it instead.
+		toucher = toucher.player.mo;
+		
+		if (!player.CanAddInventory(self)) return;
+		
+		let b = TryPickup(toucher);
+		//console.printf("Try: "..b);
+
+		bool localview = toucher.CheckLocalView();
+		PrintPickupMessage(localview, PickupMessage ());
+		PlayPickupSound(toucher);
+		DoPickupSpecial(toucher);
+
+		//Added by MC: Check if item taken was the roam destination of any bot
+		for (int i = 0; i < MAXPLAYERS; i++){ if (players[i].Bot != NULL && self == players[i].Bot.dest) players[i].Bot.dest = NULL;}
+	}
+	
+	override bool HandlePickup(Inventory item)
+	{
+		return false; // never "handle", always add
+	}
+	
+	Override Inventory CreateCopy (Actor other)
+	{
+		return self; // never re-instantiate
 	}
 	
 	Override String PickupMessage()
 	{
-		return Stringtable.Localize("$GOTWEAPONPRE")..WeaponFullName()..Stringtable.Localize("$GOTWEAPONPOST");
-	}
-	
-	String WeaponFullName()
-	{
-		let elPart = ""; let elstring = "";
-		if (elementalTag != "") {elPart = "$TAG_PPE_"..shortTag.."_"..elementalTag; elstring = Stringtable.Localize(elPart).." ";}
-		let prefixP = ""; let prefixstring = "";
-		if (prefix) {prefixP = "$TAG_PPE_PFX_"..prefix.affixTag; prefixstring = Stringtable.Localize(prefixP).." ";}
-		let suffixP = ""; let suffixstring = "";
-		if (suffix) {suffixP = "$TAG_PPE_SFX_"..suffix.affixTag; suffixstring = " "..Stringtable.Localize(suffixP);}
-		
-		return prefixstring..elstring..GetTag()..suffixstring;
+		return Stringtable.Localize("$GOTWEAPONPRE")..GetTag()..Stringtable.Localize("$GOTWEAPONPOST");
 	}
 	
 	protected bool SlotFull(Actor toucher, int slot)
@@ -167,6 +188,18 @@ Class PPE_WeaponBase : PPE_WeaponBaseBase abstract
 		return wcount >= 2;
 	}
 	
+	private String WeaponFullName()
+	{
+		let elPart = ""; let elstring = "";
+		if (elementalTag != "") {elPart = "$TAG_PPE_"..shortTag.."_"..elementalTag; elstring = Stringtable.Localize(elPart).." ";}
+		let prefixP = ""; let prefixstring = "";
+		if (prefix) {prefixP = "$TAG_PPE_PFX_"..prefix.affixTag; prefixstring = Stringtable.Localize(prefixP).." ";}
+		let suffixP = ""; let suffixstring = "";
+		if (suffix) {suffixP = "$TAG_PPE_SFX_"..suffix.affixTag; suffixstring = " "..Stringtable.Localize(suffixP);}
+		
+		return prefixstring..elstring..GetTag()..suffixstring;
+	}
+	
 	virtual void WorldThingDied (WorldEvent e)
 	{
 	}
@@ -180,6 +213,7 @@ Class PPE_WeaponBase : PPE_WeaponBaseBase abstract
 		+WEAPON.NOALERT;
 		+WEAPON.CHEATNOTWEAPON;
 		+WEAPON.NOAUTOAIM;
+		+INVENTORY.INVBAR;
 		Weapon.AmmoGive1 0;
 		Weapon.AmmoGive2 0;
 		Weapon.BobRangeX 0.75;

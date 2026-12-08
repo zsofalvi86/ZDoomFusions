@@ -1,18 +1,25 @@
 Class PPE_Character : Inventory
 {
-	int experience; int curLevel; int fromPreviousLevel; int toNextLevel;
+	PPE_CVarSerialize cvarserialize;
+	uint experience; int curLevel; int fromPreviousLevel; int toNextLevel;
 	
 	double healthscale; double damagescale; double critscale;
 	
-	Override void PostBeginPlay()
+	void Deserialize(PPE_CVarSerialize serializer)
 	{
-		curLevel = 1;
+		cvarserialize = serializer;
+		curLevel = 1; 
+		AddExperience(serializer.ReadUint(serializer.SerChar,0));
 		fromPreviousLevel = 0;
-		toNextLevel = LevelFormula(curLevel);
+		toNextLevel = PPE_Experience.LevelFormula(curLevel);
 		healthscale = 1.0;
 		damagescale = 1.0;
 		critscale = 1.5;
-		Super.PostBeginPlay();
+	}
+	
+	void Serialize()
+	{
+		let exp = cvarserialize.WriteUint(experience);
 	}
 	
 	void AddExperience(int amount)
@@ -21,21 +28,15 @@ Class PPE_Character : Inventory
 		while (experience > toNextLevel)
 		{
 			LevelUp();
-		} 
-	}
-	
-	int LevelFormula(int amount)
-	{
-		int flatComponent = 1000;
-		double exponentComponent = 0.25;
-		return int(amount * (flatComponent + flatComponent * ((amount-1) * exponentComponent)));
+		}
+		Serialize();
 	}
 	
 	void LevelUp()
 	{
 		curLevel++;
 		fromPreviousLevel = toNextLevel;
-		toNextLevel = LevelFormula(curLevel);
+		toNextLevel = PPE_Experience.LevelFormula(curLevel);
 		let hpGain = Max(owner.GetMaxHealth(false) - owner.Health,0);
 		owner.A_Print("Level Up!");
 		healthscale += 0.05;

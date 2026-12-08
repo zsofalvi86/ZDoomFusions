@@ -1,4 +1,4 @@
-Class PPE_PlasmaRifleBase : PPE_BulletWeaponBase abstract
+Class PPE_PlasmaRifleBase : PPE_MissileWeaponBase abstract
 {
 	override void InitWeapon()
 	{

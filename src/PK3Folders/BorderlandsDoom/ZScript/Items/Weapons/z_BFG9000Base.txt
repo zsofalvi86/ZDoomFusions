@@ -1,4 +1,4 @@
-Class PPE_BFG9000Base : PPE_BulletWeaponBase abstract
+Class PPE_BFG9000Base : PPE_MissileWeaponBase abstract
 {
 	override void InitWeapon()
 	{

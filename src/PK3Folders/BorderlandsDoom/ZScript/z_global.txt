@@ -5,13 +5,13 @@ class PPE_Global : Thinker
     static PPE_Global Get()
     {
         ThinkerIterator it = ThinkerIterator.Create("PPE_Global", STAT_STATIC);
-        let p = PPE_Global(it.Next());
-        if (!p)
+        let inst = PPE_Global(it.Next());
+        if (!inst)
         {
-            p = new("PPE_Global");
-            p.ChangeStatNum(STAT_STATIC);
+            inst = new("PPE_Global");
+            inst.ChangeStatNum(STAT_STATIC);
         }
 
-        return p;
+        return inst;
     }
 }

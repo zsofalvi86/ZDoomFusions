@@ -7,11 +7,7 @@ Class PPE_BulletWeaponBase : PPE_HitscanWeaponBase abstract
 	Action void A_FireBulletRpg()
 	{
 		let damage = invoker.Dmg();
-		let puff = "PPE_BulletPuffKinetic";
-		if (invoker.element == 1) puff = "PPE_BulletPuffFire";
-		if (invoker.element == 2) puff = "PPE_BulletPuffIce";
-		if (invoker.element == 3) puff = "PPE_BulletPuffElectric";
-		if (invoker.element == 4) puff = "PPE_BulletPuffPoison";
+		let puff = invoker.GetBulletPuffType();
 		A_FireBullets(invoker.hSpread,invoker.vSpread,1,damage,puff,FBF_USEAMMO|FBF_NORANDOM);
 	}
 }
