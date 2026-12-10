@@ -1,8 +1,7 @@
 Actor PPE_RipperHeart : PPE_WeaponBase
 {
 	+WEAPON.NOAUTOAIM
-	Inventory.Pickupmessage "$GOT_PPE_HRT"
-	Tag "$TAG_PPE_HRT"
+	Tag "$TAG_SW_HRT"
 	Weapon.SelectionOrder 1600
 	Weapon.SlotNumber 0
 	Weapon.AmmoUse 100

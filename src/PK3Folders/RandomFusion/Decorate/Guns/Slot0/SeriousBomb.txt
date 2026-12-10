@@ -1,8 +1,6 @@
-ACTOR DSS_SeriousBomb : PPE_WeaponBase
+ACTOR PPE_SeriousBomb : PPE_WeaponBase
 {
-	Inventory.Pickupmessage "$GOT_SS_SB"
 	Tag "$TAG_SS_SB"
-	Inventory.PickupSound "items/ss/weapon"
 	Weapon.SelectionOrder 5000
 	Weapon.SlotNumber 0
 	Weapon.AmmoType "DSS_SeriousBombs"

@@ -1,5 +1,7 @@
 Class PPE_WeaponBase : Weapon
 {	
+	string psm; property PickupSpecialMessage: psm;
+	
 	Override bool TryPickup(in out Actor toucher)
 	{
 		if (!toucher || !toucher.player || !toucher.player.weapons) {return Super.TryPickup(toucher);}
@@ -15,6 +17,11 @@ Class PPE_WeaponBase : Weapon
 		if (wcount >= 2) { toucher.A_Print("Slot "..SlotNumber.." full"); return false; }
 		return Super.TryPickup(toucher);
 	}
+	
+	Override string PickupMessage()
+	{
+		return Stringtable.Localize("GOTWEAPONPRE") + Tag + PickupSpecialMessage + Stringtable.Localize("GOTWEAPONPOST");
+	]
 
 	Default
 	{
