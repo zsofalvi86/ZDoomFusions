@@ -6,7 +6,7 @@ Class PPE_ExplosiveMissileWeaponBase : PPE_WeaponBase abstract
 	
 	int ExplosiveDmg()
 	{
-		return DmgCalc(random(explosiveDamageMin,explosiveDamageMax), ownerCharacter);
+		return DmgCalc(random(explosiveDamageMin,explosiveDamageMax), ownerRpg.Character);
 	}
 	
 	override string GetMinDamageDisplay(PPE_Character viewer)

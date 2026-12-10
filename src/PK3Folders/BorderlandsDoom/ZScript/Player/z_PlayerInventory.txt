@@ -1,6 +1,13 @@
 Mixin Class PPE_PlayerInventory
 {	
 	PPE_WeaponBase[10] slots;
+	Inventory[10] storage;
+	int slotsUnlocked;
+	
+	void InitInventory()
+	{
+		slotsUnlocked = 7;
+	}
 	
 	override Weapon PickWeapon(int slot, bool checkammo)
 	{
@@ -26,8 +33,14 @@ Mixin Class PPE_PlayerInventory
 	
 	int GetFirstFreeSlot()
 	{
-		for (let i = 1; i < 10; i++) { if (!slots[i]) return i;}
-		if (!slots[0]) return 0;
+		for (let i = 1; i < slotsUnlocked; i++) { if (!slots[i]) return i;}
+		if (!slots[0] && slotsUnlocked >= 10) return 0;
+		return -1;
+	}
+	
+	int GetFirstFreeStorage()
+	{
+		for (let i = 0; i < storage.Size(); i++) { if (!storage[i]) return i;}
 		return -1;
 	}
 	
@@ -37,22 +50,56 @@ Mixin Class PPE_PlayerInventory
 		return -1;
 	}
 	
+	int GetStorageIndex(Inventory inv)
+	{
+		for (let i = 0; i < storage.Size(); i++) { if (storage[i] == inv) return i;}
+		return -1;
+	}
+	
+	bool IsSlotFree(int slot) { return IsSlotUnlocked(slot) && !slots[slot]; }
+	
+	bool IsStorageFree(int index) { return !storage[index]; } //? probably not viable for grid
+	
+	bool IsSlotUnlocked(int slot) { return slot >= 0 && slot <= slotsUnlocked; }
+	
+	bool MoveToSlot(PPE_WeaponBase wb, int slot)
+	{
+		if (wb && slot != -1) { slots[slot] = wb; return true; }
+		return false;
+	}
+	
+	//bool MoveToStorage(PPE_WeaponBase wb) //shouldn't be necessary
+	//{
+	//	let wslot = GetWeaponSlot(wb); 
+	//	if (wslot != -1 && wb) {slots[wslot] = null;}
+	//	let storageindex = GetFirstFreeStorage();
+	//	if (storageindex != -1) {storage[storageindex] = wb; return true;}
+	//	return false;
+	//}
+	
 	override void AddInventory(Inventory item)
 	{
-		let wb = PPE_WeaponBase(item); let slot = GetFirstFreeSlot(); if (slot != -1 && wb) {slots[slot] = wb;}
+		let wb = PPE_WeaponBase(item); bool invalid = false; let ffs = GetFirstFreeStorage();
+		if (wb && IsSlotFree(wb.DesiredSlot())) { slots[wb.DesiredSlot()] = wb; }
+		else if (wb && ffs != -1) { storage[ffs] = item; console.printf("Add to storage: "..ffs); } //TODO: instead of wb check for some holdable base
+		else if (wb) {invalid = true;}
 		super.AddInventory(item);
+		if (invalid) {DropInventory(item);}
 	}
 	
 	override void RemoveInventory(Inventory item)
 	{
-		let wb = PPE_WeaponBase(item); let slot = GetWeaponSlot(wb); if (slot != -1 && wb) {slots[GetWeaponSlot(wb)] = null;}
+		let storageindex = GetStorageIndex(item);
+		if (storageindex != -1) {storage[storageindex] = null;}
+		let wb = PPE_WeaponBase(item); let wslot = GetWeaponSlot(wb); 
+		if (wslot != -1 && wb) {slots[GetWeaponSlot(wb)] = null;}
 		super.RemoveInventory(item);
 	}
 	
 	bool CanAddInventory(Inventory item)
 	{
-		let wpn = PPE_WeaponBase(item);
-		if (wpn) return GetFirstFreeSlot() != -1;
+		let wb = PPE_WeaponBase(item);
+		if (wb) return IsSlotFree(wb.DesiredSlot()) || GetFirstFreeStorage() != -1;//GetFirstFreeSlot() != -1;
 		return true;
 	}
 }

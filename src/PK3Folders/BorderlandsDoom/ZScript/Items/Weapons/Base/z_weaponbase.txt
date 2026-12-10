@@ -46,7 +46,7 @@ Class PPE_WeaponBase : PPE_WeaponBaseBase abstract
 	
 	//Fields
 	int readyState;
-	PPE_Character ownerCharacter;
+	PPE_RpgPlayerBase ownerRpg;
 	
 	PPE_Prefix prefix;
 	PPE_Suffix suffix;
@@ -60,13 +60,13 @@ Class PPE_WeaponBase : PPE_WeaponBaseBase abstract
 	
 	int GetSwapSpeed()
 	{
-		if (ownerCharacter) {return ownerCharacter.GetWeaponSwapSpeed();}
+		if (ownerRpg) {return ownerRpg.Character.GetWeaponSwapSpeed();}
 		return 6;
 	}
 	
 	int Dmg()
 	{
-		return DmgCalc(random(dmgMin,dmgMax), ownerCharacter);
+		return DmgCalc(random(dmgMin,dmgMax), ownerRpg.Character);
 	}
 	
 	int DmgCalc(int base, PPE_Character ct)
@@ -89,7 +89,20 @@ Class PPE_WeaponBase : PPE_WeaponBaseBase abstract
 		return DmgCalc(dmgMax,viewer).."";
 	}
 	
+	int newDesiredSlot;
+	int DesiredSlot()
+	{
+		if (newDesiredSlot != -1){return newDesiredSlot;}
+		return SlotNumber;
+	}
+	
 	//Overrides
+	
+	Override void BeginPlay()
+	{
+		newDesiredSlot = -1;
+		super.BeginPlay();
+	}
 	
 	Override void OnInit()
 	{
@@ -100,40 +113,81 @@ Class PPE_WeaponBase : PPE_WeaponBaseBase abstract
 	
 	abstract void InitWeapon();
 	
+	Override bool Use(bool pickup)
+	{
+		if (!ownerRpg || ownerRpg.GetWeaponSlot(PPE_WeaponBase(self)) != -1) return super.Use(pickup);
+		console.printf("Use: "..ownerRpg.GetWeaponSlot(PPE_WeaponBase(self)));
+		
+		let readygun = PPE_WeaponBase(ownerRpg.player.ReadyWeapon);
+		let got = false;
+		
+		if (readygun)
+		{
+			console.printf("Use readygun");
+			let slot = ownerRpg.GetWeaponSlot(readygun);
+			if (slot != -1)
+			{
+				console.printf("Use readygun slot: "..slot);
+				//ownerRpg.DropInventory(readygun);
+				got = ownerRpg.MoveToSlot(self,slot);
+			}
+		}
+		
+		if (!got)
+		{
+			let slot = ownerRpg.GetFirstFreeSlot();
+			console.printf("Use first free slot: "..slot);
+			got = ownerRpg.MoveToSlot(self,slot);
+		}
+		if (!got) console.printf("Use not got: "..ownerRpg.GetWeaponSlot(readygun).." / "..ownerRpg.GetFirstFreeSlot());
+		return super.Use(pickup);
+	}
+	
 	Override void AttachToOwner(Actor other)
 	{
+		
+		let pwbefore = other.player.PendingWeapon;
+		console.printf("Attach: "..pwbefore);
 		super.AttachToOwner(other);
-		ownerCharacter = PPE_Character(other.FindInventory("PPE_Character"));
+		ownerRpg = PPE_RpgPlayerBase(other);
+		console.printf("Attach After: "..pwbefore);
+		if (ownerRpg.GetWeaponSlot(PPE_WeaponBase(self)) == -1) // didn't actually get in a slot
+		{
+			console.printf("Attach After Check: "..Owner.player.PendingWeapon);
+			Owner.player.PendingWeapon = pwbefore;//WP_NOCHANGE; // cancel possible autoswitch
+		}
+	}
+	
+	Override void DetachFromOwner()
+	{
+		super.DetachFromOwner();
+		ownerRpg = null;
 	}
 	
 	Override bool LongPressUse(Actor toucher)
 	{
-		if (!toucher || !toucher.player) {return false;}
+		let rpgPlayer = PPE_RpgPlayerBase(toucher);
+		if (!toucher || !toucher.player || !rpgPlayer) {return false;}
 		
 		let readygun = PPE_WeaponBase(toucher.player.ReadyWeapon);
 		
 		if (readygun)
 		{
-			toucher.A_DropInventory(readygun.GetClass());
+			let slot = rpgPlayer.GetWeaponSlot(readygun);
+			if (slot != -1) newDesiredSlot = slot;
+			toucher.DropInventory(readygun);
 		}
 		
 		Touch(toucher);
+		newDesiredSlot = -1;
 		return true;
 	}
 	
-
-	Override bool TryPickup(in out Actor toucher)
+	Override void StopUse(Actor toucher)
 	{
-		if (!toucher || !toucher.player) {return Super.TryPickup(toucher);}
-			
-		//let thisWeap = Weapon(toucher.FindInventory(self.GetClass(),false));
-		//let thisSlotF = SlotFull(toucher, SlotNumber);
-		
-		//if (thisSlotF || thisWeap)
-		//{
-		//	return false;
-		//}
-		return Super.TryPickup(toucher);
+		//Touch(toucher);
+		newDesiredSlot = -1;
+		Super.StopUse(toucher);
 	}
 	
 	Override void Touch (Actor toucher) // most of this code is stripped down to minimum needed from the original
@@ -145,15 +199,16 @@ Class PPE_WeaponBase : PPE_WeaponBaseBase abstract
 		toucher = toucher.player.mo;
 		
 		if (!player.CanAddInventory(self)) return;
-		
-		let b = TryPickup(toucher);
-		//console.printf("Try: "..b);
 
+		if (!TryPickup(toucher)) return;
+		
+		let myslot = player.GetWeaponSlot(self);
+		
 		bool localview = toucher.CheckLocalView();
 		PrintPickupMessage(localview, PickupMessage ());
 		PlayPickupSound(toucher);
 		DoPickupSpecial(toucher);
-
+		
 		//Added by MC: Check if item taken was the roam destination of any bot
 		for (int i = 0; i < MAXPLAYERS; i++){ if (players[i].Bot != NULL && self == players[i].Bot.dest) players[i].Bot.dest = NULL;}
 	}

@@ -16,6 +16,7 @@ Class PPE_RpgPlayerBase : DoomPlayer
 		cvarserialize = new("PPE_CVarSerialize");
 		cvarserialize.Init(player);
 		
+		InitInventory();
 		character = PPE_Character(GiveInventoryType("PPE_Character"));
 		character.Deserialize(cvarserialize);
 		let kn = PPE_WeaponBase(GiveInventoryType("PPE_Knuckle"));

@@ -1,6 +1,7 @@
 Class PPE_Character : Inventory
 {
 	PPE_CVarSerialize cvarserialize;
+	double expd;
 	uint experience; int curLevel; int fromPreviousLevel; int toNextLevel;
 	
 	double healthscale; double damagescale; double critscale;
@@ -9,7 +10,7 @@ Class PPE_Character : Inventory
 	{
 		cvarserialize = serializer;
 		curLevel = 1; 
-		AddExperience(serializer.ReadUint(serializer.SerChar,0));
+		AddExperience(serializer.ReadUint(serializer.ReadCvar(serializer.SerChar,0,10)));
 		fromPreviousLevel = 0;
 		toNextLevel = PPE_Experience.LevelFormula(curLevel);
 		healthscale = 1.0;
@@ -19,11 +20,24 @@ Class PPE_Character : Inventory
 	
 	void Serialize()
 	{
-		let exp = cvarserialize.WriteUint(experience);
+		console.printf("Input: "..experience.."");
+		let exp = cvarserialize.WriteUint(experience,10);
+		console.printf("Uwrite: "..exp.."");
+		let reexp = cvarserialize.ReadUint(exp);
+		console.printf("Uread:"..reexp.."");
+		let exp2 = cvarserialize.WriteInt(1234,5);
+		console.printf("Iwrite: "..exp2.."");
+		let reexp2 = cvarserialize.ReadInt(exp2);
+		console.printf("Iread:"..reexp2.."");
+		let exp3 = cvarserialize.WriteDoubleInt(expd,10);
+		console.printf("DIwrite: "..exp3.."");
+		let reexp3 = cvarserialize.ReadDoubleInt(exp3);
+		console.printf("DIread:"..reexp3.."");
 	}
 	
 	void AddExperience(int amount)
 	{
+		expd += amount;
 		experience += amount;
 		while (experience > toNextLevel)
 		{

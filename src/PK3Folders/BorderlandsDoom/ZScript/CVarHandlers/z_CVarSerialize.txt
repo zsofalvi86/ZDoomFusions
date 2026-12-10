@@ -7,61 +7,62 @@ class PPE_CVarSerialize : Thinker
 		SerChar = CVar.GetCvar('SerChar', player);
 		
 	}
+	
+	string WriteUInt2(uint val)
+	{
+		string ret = "";
+		//ret.AppendCharacter(number);
+		//console.printf(ret);
+		//int c1; int c2;
+		//[c1,c2] = ret.GetNextCodePoint(0);
+		//console.printf(ret.ByteAt(0).."+"..ret.ByteAt(1).." = "..c1.."+"..c2);
+		
+		//uint val = 9999999999999999;
+		//console.printf("in: "..val);
+		//Array<uint8> outBytes;
+		for (int i = 0; i < 4; i++)
+		{
+			// Use >>> (unsigned right shift) so high bits don't sign-extend
+			uint b = (val >>> (i * 8)) & 0xFF;
+			//outBytes.Push(b);
+			ret.AppendCharacter(b);
+			//console.printf("B"..i.." :"..b);
+		}
+		
+		//uint result = 0;
+		//for (int i = 0; i < 4; i++)
+		//{
+		//	result |= (uint(outBytes[i]) & 0xFF) << (i * 8);
+		//}
+		//console.printf("rev: "..result);
+		
+		return ret;
+	}
 
-    uint ReadUInt(CVar cvarn, int offset)
+    uint ReadUInt2(string chs, int offset)
 	{
 		//uint ret = 0; let chs = cvarn.GetString();
 		//for (let i = offset; i < min(2 ,chs.Length()); i++) { ret += chs.ByteAt(i);}
 		//return ret;
 		uint result = 0; 
-		let chs = cvarn.GetString();
 		for (int i = 0; i < 4; i++)
 		{
 			//result |= (int(outBytes[i]) & 0xFF) << (i * 8);
 			result |= (int(chs.ByteAt(offset+i)) & 0xFF) << (i * 8);
 		}
-		console.printf("rev: "..result);
+		//console.printf("rev: "..result);
 		return result;
 	}
 	
-	string WriteUInt(uint number)
-	{
-		string ret = "";
-		ret.AppendCharacter(number);
-		console.printf(ret);
-		int c1; int c2;
-		[c1,c2] = ret.GetNextCodePoint(0);
-		console.printf(ret.ByteAt(0).."+"..ret.ByteAt(1).." = "..c1.."+"..c2);
-		
-		uint val = 9999999999999999;
-		console.printf("in: "..val);
-		Array<uint8> outBytes;
-		for (int i = 0; i < 4; i++)
-		{
-			// Use >>> (unsigned right shift) so high bits don't sign-extend
-			uint b = (val >>> (i * 8)) & 0xFF;
-			outBytes.Push(b);
-			console.printf("B"..i.." :"..b);
-		}
-		
-		uint result = 0;
-		for (int i = 0; i < 4; i++)
-		{
-			result |= (uint(outBytes[i]) & 0xFF) << (i * 8);
-		}
-		console.printf("rev: "..result);
-		
-		return ret;
-	}
-	
-	string WriteInt(int number)
+	string WriteInt2(int val)
 	{
 		//Array<uint8> outBytes;
 		string ret = "";
-		for (int i = 0; i < 2; i++)
+		//uint16 valt = val;
+		for (int i = 0; i < 4; i++)
 		{
 			// Use >>> (unsigned right shift) so high bits don't sign-extend
-			uint b = (number >>> (i * 8)) & 0xFF;
+			int b = (val >> (i * 8)) & 0xFF;
 			//outBytes.Push(b);
 			ret.AppendCharacter(b);
 			console.printf("B"..i.." :"..b);
@@ -69,20 +70,22 @@ class PPE_CVarSerialize : Thinker
 		return ret;
 	}
 	
-	int ReadInt(CVar cvarn, int offset)
+	int ReadInt2(string chs, int offset)
 	{
-		int result = 0; 
-		let chs = cvarn.GetString();
-		for (int i = 0; i < 2; i++)
+		int result = 0;
+		console.printf("RB_input"..chs);
+		for (int i = 0; i < 4; i++)
 		{
 			//result |= (int(outBytes[i]) & 0xFF) << (i * 8);
-			result |= (int(chs.ByteAt(offset+i)) & 0xFF) << (i * 8);
+			//result |= (int(chs.ByteAt(offset+i)) & 0xFF) << (i * 8);
+			console.printf("RB"..i.." :"..chs.ByteAt(offset+i));
+			result |= int(chs.ByteAt(offset+i)) << (i * 8);
 		}
-		console.printf("rev: "..result);
+		//console.printf("rev: "..result);
 		return result;
 	}
 	
-	string DoubleIntToBytes(double val)//, out Array<uint8> outBytes)
+	string WriteDoubleInt2(double val)//, out Array<uint8> outBytes)
 	{
 		//outBytes.Clear();
 		string ret = "";
@@ -97,22 +100,64 @@ class PPE_CVarSerialize : Thinker
 		return ret;
 	}
 
-	double BytesToDoubleInt(CVar cvarn, int offset)//Array<uint8> inBytes)
+	double ReadDoubleInt2(string chs, int offset)//Array<uint8> inBytes)
 	{
 		uint lo = 0;
 		uint hi = 0;
-		let chs = cvarn.GetString();
 		//int count = min(inBytes.Size(), 8);
-		int count = min(min(chs.Length()-offset,0),8);
+		int count = min(max(chs.Length()-offset,0),8);
 
 		for (int i = 0; i < min(count, 4); i++)
-			lo |= (uint(chs.ByteAt(offset+i)) & 0xFF) << (i * 8);
+			lo |= (uint(chs.GetNextCodePoint(offset+i)) & 0xFF) << (i * 8);
 			//lo |= (uint(inBytes[i]) & 0xFF) << (i * 8);
 
 		for (int i = 4; i < count; i++)
-			hi |= (uint(chs.ByteAt(offset+i)) & 0xFF) << ((i - 4) * 8);
+			hi |= (uint(chs.GetNextCodePoint(offset+i)) & 0xFF) << ((i - 4) * 8);
 			//hi |= (uint(inBytes[i]) & 0xFF) << ((i - 4) * 8);
 
 		return (double(hi) * 4294967296.0) + double(lo);
+	}
+	
+	void WriteCVar(CVar cv, string val, int offset)
+	{
+		let os = cv.GetString();
+		let pre = os.Mid(0,offset); 
+		let post = os.Mid(offset + val.Length(), os.Length());
+		cv.SetString(pre..val..post);
+	}
+	
+	string ReadCVar(CVar cv, int offset, int length)
+	{
+		return cv.GetString().Mid(offset,length);
+	}
+	
+	string WriteUInt(uint val, int length)
+	{
+		return string.format("%*d", length, val);
+	}
+
+    uint ReadUInt(string chs)
+	{
+		return uint(chs.ToDouble());
+	}
+	
+	string WriteInt(int val, int length)
+	{
+		return string.format("%*d", length, val);
+	}
+	
+	int ReadInt(string chs)
+	{
+		return chs.ToInt();
+	}
+	
+	string WriteDoubleInt(double val, int length)
+	{
+		return string.format("%*d", length, int(val));
+	}
+
+	double ReadDoubleInt(string chs)
+	{
+		return chs.ToDouble();
 	}
 }

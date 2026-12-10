@@ -53,17 +53,24 @@ Class PPE_Experience : Object play
 	static int ModifyXpForLevel(int pLevel, int mLevel, int xp)
 	{
 		if (pLevel >= mLevel) return max(1, int(xp * ((mLevel * 1.0) / pLevel)));
-		if (pLevel == mLevel-1 || pLevel == mLevel-5) return int(xp * 1.1);
-		if (pLevel == mLevel-2 || pLevel == mLevel-4) return int(xp * 1.175);
-		if (pLevel == mLevel-3) return int(xp * 1.25);
-		return int(xp * (((pLevel - 6) * 1.0) / mLevel));
+		//if (pLevel == mLevel-1 || pLevel == mLevel-5) return int(xp * 1.1);
+		//if (pLevel == mLevel-2 || pLevel == mLevel-4) return int(xp * 1.175);
+		//if (pLevel == mLevel-3) return int(xp * 1.25);
+		//return int(xp * (((pLevel - 6) * 1.0) / mLevel));
+		int diff = mLevel - pLevel;
+		// Bell curve centered at +3, peaking at 1.25x and tapering gently to a 0.75x floor
+		double mult = 0.75 + 0.50 * exp(-((diff - 3.0) * (diff - 3.0)) / 13.0);
+		return max(1, int(xp * mult));
 	}
 	
 	static int LevelFormula(int amount)
 	{
-		int flatComponent = 1000;
-		double exponentComponent = 0.25;
-		return int(amount * (flatComponent + flatComponent * ((amount-1) * exponentComponent)));
+		//int flatComponent = 1000;
+		//double exponentComponent = 0.25;
+		//return int(amount * (flatComponent + flatComponent * ((amount-1) * exponentComponent)));
+		double baseExp = 2000.0;
+		double power = 2;
+		return int(baseExp * (double(amount) ** power));
 	}
 	
 	static void SecretRevealed(PPE_RpgPlayerBase player, int worldlevel)
