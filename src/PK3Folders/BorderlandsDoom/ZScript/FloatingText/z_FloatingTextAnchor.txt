@@ -24,22 +24,22 @@ Class PPE_FloatingTextAnchor : Actor
 		for(let i=0;i<letters.Length();i++)
 		{
 			let letter = PPE_FloatingTextBase(Spawn("PPE_FloatingTextBase",pos));
-			let ascii = letters.ByteAt(i); 
-			if (ascii == 124){letter.fontsprite = "FNT5"; letter.fontframe = 5;}
-			else if (ascii >= 97){letter.fontsprite = "FNT6"; letter.fontframe = ascii - 97;}
-			else if (ascii >= 91){letter.fontsprite = "FNT5"; letter.fontframe = ascii - 91;}
-			else if (ascii >= 65){letter.fontsprite = "FNT4"; letter.fontframe = ascii - 65;}
-			else if (ascii >= 58){letter.fontsprite = "FNT3"; letter.fontframe = ascii - 58;}
-			else if (ascii >= 48){letter.fontsprite = "FNT2"; letter.fontframe = ascii - 48;}
-			else if (ascii >= 33){letter.fontsprite = "FNT1"; letter.fontframe = ascii - 33;}
-			else {letter.fontsprite = "TNT1"; letter.fontframe = 0;}
+			let ascii = letters.ByteAt(i); let space = false;
+			if (ascii == 124){letter.fontsprite = "FNT5"; letter.fontframe = 5;} // |
+			else if (ascii >= 97){letter.fontsprite = "FNT6"; letter.fontframe = ascii - 97;} // a-z
+			else if (ascii >= 91){letter.fontsprite = "FNT5"; letter.fontframe = ascii - 91;} // special
+			else if (ascii >= 65){letter.fontsprite = "FNT4"; letter.fontframe = ascii - 65;} // A-Z
+			else if (ascii >= 58){letter.fontsprite = "FNT3"; letter.fontframe = ascii - 58;} // special
+			else if (ascii >= 48){letter.fontsprite = "FNT2"; letter.fontframe = ascii - 48;} // 0-9
+			else if (ascii >= 33){letter.fontsprite = "FNT1"; letter.fontframe = ascii - 33;} // special
+			else {letter.fontsprite = "TNT1"; letter.fontframe = 0; space = true;}
 			
 			letter.master = self;
 			letter.yofs = -offs; // works backwards...
 			letter.zofs = -lineheight;
 			letter.angle = angle;
 			letter.A_SetTranslation(translate);
-			offs += letteroffset;
+			offs += space ? int(letteroffset/2) : letteroffset;
 		}
 	}
 	

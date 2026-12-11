@@ -23,7 +23,12 @@ Class PPE_LevelEventHandler : EventHandler
 		
 		if (e.Thing.bIsMonster)
 		{
-			PPE_Experience.LevelMonster(e.Thing, globals.worldlevel, ++spawncount);
+			PPE_Experience.LevelMonster(e.Thing, e.Thing.GetDropItems(), globals.worldlevel, ++spawncount);
+			let drop = e.Thing.GetDropItems();
+			for (let di = drop; di != null; di = di.Next)
+			{
+				console.printf("M: "..e.Thing.GetClassName().." - "..di.Name);
+			}
 		}
 		
 		if (e.Thing.bShootable){e.Thing.GiveInventoryType("PPE_DamageReporter");}
@@ -35,7 +40,9 @@ Class PPE_LevelEventHandler : EventHandler
 		//if (!killer || !killer.player) { return; }
 		if (e.Thing && (e.Thing.bIsMonster || e.Thing.Player))
 		{
-			PPE_Experience.MonsterKilled(e.Thing, globals.worldlevel);
+			let mLevelInv = PPE_Monster(e.Thing.FindInventory("PPE_Monster"));
+			PPE_Experience.MonsterKilled(e.Thing, mLevelInv, globals.worldlevel);
+			if (mLevelInv) mLevelInv.OnDeath();
 		}
 	}
 	

@@ -64,18 +64,20 @@ Mixin Class PPE_PlayerInventory
 	
 	bool MoveToSlot(PPE_WeaponBase wb, int slot)
 	{
+		let index = GetStorageIndex(wb);
+		if (index != -1) { storage[index] = null; }
 		if (wb && slot != -1) { slots[slot] = wb; return true; }
 		return false;
 	}
 	
-	//bool MoveToStorage(PPE_WeaponBase wb) //shouldn't be necessary
-	//{
-	//	let wslot = GetWeaponSlot(wb); 
-	//	if (wslot != -1 && wb) {slots[wslot] = null;}
-	//	let storageindex = GetFirstFreeStorage();
-	//	if (storageindex != -1) {storage[storageindex] = wb; return true;}
-	//	return false;
-	//}
+	bool MoveToStorage(PPE_WeaponBase wb)
+	{
+		let wslot = GetWeaponSlot(wb); 
+		if (wslot != -1 && wb) { slots[wslot] = null; }
+		let storageindex = GetFirstFreeStorage();
+		if (storageindex != -1) {storage[storageindex] = wb; return true;}
+		return false;
+	}
 	
 	override void AddInventory(Inventory item)
 	{
@@ -90,9 +92,9 @@ Mixin Class PPE_PlayerInventory
 	override void RemoveInventory(Inventory item)
 	{
 		let storageindex = GetStorageIndex(item);
-		if (storageindex != -1) {storage[storageindex] = null;}
+		if (storageindex != -1) { storage[storageindex] = null; }
 		let wb = PPE_WeaponBase(item); let wslot = GetWeaponSlot(wb); 
-		if (wslot != -1 && wb) {slots[GetWeaponSlot(wb)] = null;}
+		if (wslot != -1 && wb) { slots[GetWeaponSlot(wb)] = null; }
 		super.RemoveInventory(item);
 	}
 	

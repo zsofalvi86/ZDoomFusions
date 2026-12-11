@@ -1,19 +1,18 @@
 Class PPE_Experience : Object play
 {
-	static void LevelMonster(Actor monster, int worldlevel, int spawncount)
+	static void LevelMonster(Actor monster, DropItem drops, int worldlevel, int spawncount)
 	{
 		let plevelspread = int((log10(2*spawncount)));
 		let nlevelspread = int(-0.5*(log10(spawncount)));
 		let mlevel = worldlevel + random(nlevelspread,plevelspread);
 		if (mlevel <= 0) mlevel = 1;
 		let levelItem = PPE_Monster(monster.GiveInventoryType("PPE_Monster"));
-		levelItem.Apply(mlevel);
+		levelItem.Apply(mlevel, drops);
 	}
 	
-	static void MonsterKilled(Actor monster, int worldlevel)
+	static void MonsterKilled(Actor monster, PPE_Monster mLevelInv, int worldlevel)
 	{
 		let mLevel = worldlevel; //use as fallback
-		let mLevelInv = PPE_Monster(monster.FindInventory("PPE_Monster"));
 		if (mLevelInv) mLevel = mLevelInv.curLevel;
 		let xpGiven = GetXpForKill(monster);
 		

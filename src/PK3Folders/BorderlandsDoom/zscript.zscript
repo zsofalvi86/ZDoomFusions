@@ -60,10 +60,13 @@ version "3.5"
 #include "zscript/Items/Weapons/z_BFG9000Base.txt"
 #include "zscript/Items/Weapons/z_ChainsawBase.txt"
 
+#include "zscript/Items/Misc/z_Money.txt"
+
 #include "zscript/Spawners/Base/z_drop.txt"
 #include "zscript/Spawners/Base/z_spawner.txt"
 #include "zscript/Spawners/Base/z_chest.txt"
 #include "zscript/Spawners/Base/z_dropCache.txt"
+#include "zscript/Spawners/z_monsterDropCache.txt"
 #include "zscript/Spawners/z_weaponreplacers.txt"
 #include "zscript/Spawners/z_weaponchests.txt"
 #include "zscript/Spawners/z_weapondrops.txt"

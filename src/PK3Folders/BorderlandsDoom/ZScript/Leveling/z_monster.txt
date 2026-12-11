@@ -4,9 +4,15 @@ Class PPE_Monster : Inventory
 	double healthscale; double damagescale;
 	int leveledHealth;
 	
-	void Apply(int level)
+	PPE_MonsterDropCache dropCache;
+	
+	void Apply(int level, DropItem drops)
 	{
 		if (applied) return;
+		
+		dropCache = PPE_MonsterDropCache(owner.GiveInventoryType("PPE_MonsterDropCache"));
+		dropCache.SetUp(drops);
+		
 		applied = true;
 		curLevel = level;
 		healthscale = 0.9 + 0.1 * level;
@@ -14,6 +20,15 @@ Class PPE_Monster : Inventory
 		
 		leveledhealth = owner.GetSpawnHealth() * healthscale;
 		owner.Health = leveledhealth;
+	}
+	
+	void OnRespawn()
+	{
+	}
+	
+	void OnDeath()
+	{
+		dropCache.Drop();
 	}
 	
 	Override void ModifyDamage(int damage, Name damageType, out int newdamage, bool passive, Actor inflictor, Actor source, int flags)

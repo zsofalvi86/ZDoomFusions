@@ -1,0 +1,32 @@
+Class PPE_MonsterDropCache : PPE_DropCache
+{	
+	Override void PostBeginPlay() {} // can't do much here
+	
+	Override void FillDrops() {} // nothing to do
+	
+	void SetUp(DropItem drops)
+	{
+		for (let di = drops; di != null; di = di.Next)
+		{
+			//di.Probability = 0;
+			console.printf("M: "..owner.GetClassName().." - "..di.Name);
+		}
+	}
+	
+	void Drop()
+	{
+		do
+		{
+			class<Inventory> nextSpawn; int nextRarity;
+			[nextSpawn, nextRarity] = GetNextSpawn(); 
+			if (nextSpawn)
+			{
+				A_SpawnDrop(nextSpawn);
+				let nwspawn = PPE_WeaponBase(lastspawn); if(nwspawn) nwspawn.rarity = nextRarity;
+				LevelLastSpawn(curLevel);
+			}
+			hasItems = nextSpawn;
+		} while (hasItems);
+		GoAwayAndDie();
+	}
+}
